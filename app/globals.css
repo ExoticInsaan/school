@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+html {
+  color-scheme: light;
+  scroll-padding-top: 4.5rem;
+}

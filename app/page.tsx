@@ -1,0 +1,112 @@
+export default function Home() {
+  return (
+    <>
+<header className="sticky top-0 z-20 border-b border-indigo-100 bg-white/90 backdrop-blur">
+  <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+    <a href="#home" className="flex items-center gap-2">
+      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-700 text-lg text-white">🪔</span>
+      <span className="leading-tight"><span className="block text-sm font-bold text-indigo-900">Gyan Jyoti Public School</span><span className="block text-xs text-slate-500">Mushkan Residential · Estd. 2016</span></span>
+    </a>
+    <nav className="hidden gap-6 text-sm font-medium text-slate-700 md:flex">
+      <a href="#about" className="hover:text-indigo-700">About</a>
+      <a href="#features" className="hover:text-indigo-700">Features</a>
+      <a href="#classes" className="hover:text-indigo-700">Classes</a>
+      <a href="#admission" className="hover:text-indigo-700">Admission</a>
+      <a href="#contact" className="hover:text-indigo-700">Contact</a>
+    </nav>
+    <a href="#login" className="rounded-full bg-amber-400 px-4 py-2 text-sm font-semibold text-indigo-950 hover:bg-amber-300">Login</a>
+  </div>
+</header>
+
+<section id="home" className="bg-gradient-to-br from-indigo-800 via-indigo-700 to-indigo-900 text-white">
+  <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-16 md:grid-cols-2 md:py-24">
+    <div>
+      <p className="mb-3 inline-block rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-indigo-950">Admission is Going On · नामांकन फ्री</p>
+      <h1 className="text-4xl font-extrabold leading-tight md:text-5xl">Gyan Jyoti Public School</h1>
+      <p className="mt-2 text-lg text-indigo-100">Mushkan Residential · Class Nursery to 8th</p>
+      <p className="mt-4 max-w-lg text-indigo-100">English &amp; Hindi medium education with experienced teachers, weekly tests and a safe, caring campus.</p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <a href="#admission" className="rounded-full bg-amber-400 px-6 py-3 font-semibold text-indigo-950 hover:bg-amber-300">Apply for Admission</a>
+        <a href="#features" className="rounded-full border border-white/40 px-6 py-3 font-semibold hover:bg-white/10">Why our school</a>
+      </div>
+    </div>
+    <div className="grid grid-cols-2 gap-4 text-center">
+      <div className="rounded-2xl bg-white/10 p-6"><p className="text-3xl font-extrabold text-amber-300">2016</p><p className="text-sm text-indigo-100">Established</p></div>
+      <div className="rounded-2xl bg-white/10 p-6"><p className="text-3xl font-extrabold text-amber-300">Nur–8th</p><p className="text-sm text-indigo-100">Classes</p></div>
+      <div className="rounded-2xl bg-white/10 p-6"><p className="text-3xl font-extrabold text-amber-300">2</p><p className="text-sm text-indigo-100">Mediums: English &amp; Hindi</p></div>
+      <div className="rounded-2xl bg-white/10 p-6"><p className="text-3xl font-extrabold text-amber-300">24×7</p><p className="text-sm text-indigo-100">Tutor available</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" className="bg-white">
+  <div className="mx-auto max-w-4xl px-4 py-16 text-center">
+    <h2 className="text-3xl font-bold text-indigo-900">About Our School</h2>
+    <p className="mt-4 text-slate-600">Since 2016, Mushkan Residential Gyan Jyoti Public School has been helping children grow in knowledge and character. We teach from Nursery to Class 8 in both English and Hindi medium, with special attention to every child, including those who need extra support.</p>
+  </div>
+</section>
+
+<section id="features" className="bg-indigo-50">
+  <div className="mx-auto max-w-6xl px-4 py-16">
+    <h2 className="text-center text-3xl font-bold text-indigo-900">Our Features <span className="text-xl text-slate-500">(हमारी विशेषताएँ)</span></h2>
+    <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="rounded-2xl bg-white p-5 shadow-sm"><p className="text-3xl">👩‍🏫</p><h3 className="mt-2 font-semibold text-indigo-900">Experienced Teachers</h3><p className="text-sm text-slate-600">All subjects taught by experienced teachers.</p></div>
+      <div className="rounded-2xl bg-white p-5 shadow-sm"><p className="text-3xl">📝</p><h3 className="mt-2 font-semibold text-indigo-900">Weekly Test</h3><p className="text-sm text-slate-600">साप्ताहिक जाँच परीक्षा to track progress.</p></div>
+      <div className="rounded-2xl bg-white p-5 shadow-sm"><p className="text-3xl">🤝</p><h3 className="mt-2 font-semibold text-indigo-900">Special Care</h3><p className="text-sm text-slate-600">Extra attention for weaker students.</p></div>
+      <div className="rounded-2xl bg-white p-5 shadow-sm"><p className="text-3xl">💻</p><h3 className="mt-2 font-semibold text-indigo-900">Computer Classes</h3><p className="text-sm text-slate-600">Hands-on computer education.</p></div>
+      <div className="rounded-2xl bg-white p-5 shadow-sm"><p className="text-3xl">📹</p><h3 className="mt-2 font-semibold text-indigo-900">CCTV Cameras</h3><p className="text-sm text-slate-600">Campus under camera watch for safety.</p></div>
+      <div className="rounded-2xl bg-white p-5 shadow-sm"><p className="text-3xl">🕐</p><h3 className="mt-2 font-semibold text-indigo-900">24-Hour Tutor</h3><p className="text-sm text-slate-600">Tutor help available round the clock.</p></div>
+      <div className="rounded-2xl bg-white p-5 shadow-sm"><p className="text-3xl">📊</p><h3 className="mt-2 font-semibold text-indigo-900">Weekly Progress Report</h3><p className="text-sm text-slate-600">हर हफ्ते प्रगति रिपोर्ट for parents.</p></div>
+      <div className="rounded-2xl bg-white p-5 shadow-sm"><p className="text-3xl">⚽</p><h3 className="mt-2 font-semibold text-indigo-900">Play Ground</h3><p className="text-sm text-slate-600">Proper space to play and exercise.</p></div>
+      <div className="rounded-2xl bg-white p-5 shadow-sm"><p className="text-3xl">🚌</p><h3 className="mt-2 font-semibold text-indigo-900">Transport Facility</h3><p className="text-sm text-slate-600">School bus (वाहन सुविधा) available.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="classes" className="bg-white">
+  <div className="mx-auto max-w-4xl px-4 py-16 text-center">
+    <h2 className="text-3xl font-bold text-indigo-900">Classes Offered</h2>
+    <p className="mt-2 text-slate-600">Nursery to 8th · English &amp; Hindi medium</p>
+    <div className="mt-8 flex flex-wrap justify-center gap-3">
+      <span className="rounded-full bg-amber-100 px-5 py-2 font-semibold text-amber-900">Nursery</span>
+      <span className="rounded-full bg-amber-100 px-5 py-2 font-semibold text-amber-900">LKG</span>
+      <span className="rounded-full bg-amber-100 px-5 py-2 font-semibold text-amber-900">UKG</span>
+      <span className="rounded-full bg-indigo-100 px-5 py-2 font-semibold text-indigo-900">Class 1</span>
+      <span className="rounded-full bg-indigo-100 px-5 py-2 font-semibold text-indigo-900">Class 2</span>
+      <span className="rounded-full bg-indigo-100 px-5 py-2 font-semibold text-indigo-900">Class 3</span>
+      <span className="rounded-full bg-indigo-100 px-5 py-2 font-semibold text-indigo-900">Class 4</span>
+      <span className="rounded-full bg-indigo-100 px-5 py-2 font-semibold text-indigo-900">Class 5</span>
+      <span className="rounded-full bg-indigo-100 px-5 py-2 font-semibold text-indigo-900">Class 6</span>
+      <span className="rounded-full bg-indigo-100 px-5 py-2 font-semibold text-indigo-900">Class 7</span>
+      <span className="rounded-full bg-indigo-100 px-5 py-2 font-semibold text-indigo-900">Class 8</span>
+    </div>
+  </div>
+</section>
+
+<section id="admission" className="bg-indigo-900">
+  <div className="mx-auto max-w-2xl px-4 py-16">
+    <h2 className="text-center text-3xl font-bold text-white">Admission Enquiry</h2>
+    <p className="mt-2 text-center text-indigo-200">Admission is going on · Registration is free</p>
+    <div className="mt-8 space-y-4 rounded-2xl bg-white p-6 shadow-lg">
+      <input type="text" placeholder="Parent / Guardian name" className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900" />
+      <input type="tel" placeholder="Phone number" className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900" />
+      <select className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900"><option>Class applying for</option><option>Nursery</option><option>LKG / UKG</option><option>Class 1 – 4</option><option>Class 5 – 8</option></select>
+      <textarea rows={3} placeholder="Message (optional)" className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900"></textarea>
+      <button type="button" className="w-full rounded-lg bg-indigo-700 py-3 font-semibold text-white hover:bg-indigo-800">Send Enquiry</button>
+      <p className="text-center text-xs text-slate-500">Form saving will be connected to the database in a later step.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact" className="bg-slate-900 text-slate-300">
+  <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 md:grid-cols-3">
+    <div><p className="font-bold text-white">Gyan Jyoti Public School</p><p className="text-sm">Mushkan Residential · Estd. 2016</p></div>
+    <div><p className="font-semibold text-white">Contact</p><p className="text-sm">Address: add school address here</p><p className="text-sm">Phone: add phone number here</p></div>
+    <div><p className="font-semibold text-white">Quick links</p><p className="text-sm"><a href="#features" className="hover:text-amber-300">Features</a> · <a href="#classes" className="hover:text-amber-300">Classes</a> · <a href="#admission" className="hover:text-amber-300">Admission</a></p></div>
+  </div>
+  <p className="border-t border-slate-700 py-4 text-center text-xs">© 2026 Gyan Jyoti Public School. All rights reserved.</p>
+</footer>
+
+    </>
+  );
+}
