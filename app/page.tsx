@@ -4,7 +4,7 @@ export default function Home() {
 <header className="sticky top-0 z-20 border-b border-indigo-100 bg-white/90 backdrop-blur">
   <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
     <a href="#home" className="flex items-center gap-2">
-      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-700 text-lg text-white">🪔</span>
+      <img src="/images/logo.jpg" alt="Gyan Jyoti Public School logo" className="h-11 w-auto" />
       <span className="leading-tight"><span className="block text-sm font-bold text-indigo-900">Gyan Jyoti Public School</span><span className="block text-xs text-slate-500">Mushkan Residential · Estd. 2016</span></span>
     </a>
     <nav className="hidden gap-5 text-sm font-medium text-slate-700 md:flex">
@@ -24,7 +24,8 @@ export default function Home() {
 <section id="home" className="bg-gradient-to-br from-indigo-800 via-indigo-700 to-indigo-900 text-white">
   <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-16 md:grid-cols-2 md:py-24">
     <div>
-      <p className="mb-3 inline-block rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-indigo-950">Admission is Going On · नामांकन फ्री</p>
+      <img src="/images/logo.jpg" alt="Mushkan Residential Gyan Jyoti Public School logo" className="mb-5 h-28 w-auto rounded-xl bg-white p-1" />
+      <p className="mb-3 block w-fit rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-indigo-950">Admission is Going On · नामांकन फ्री</p>
       <h1 className="text-4xl font-extrabold leading-tight md:text-5xl">Gyan Jyoti Public School</h1>
       <p className="mt-2 text-lg text-indigo-100">Mushkan Residential · Class Nursery to 8th</p>
       <p className="mt-4 max-w-lg text-indigo-100">English &amp; Hindi medium education with experienced teachers, weekly tests and a safe, caring campus.</p>
@@ -98,11 +99,14 @@ export default function Home() {
 
 <section id="gallery" className="bg-white">
   <div className="mx-auto max-w-6xl px-4 py-16">
-    <h2 className="text-center text-3xl font-bold text-indigo-900">Gallery</h2>
+    <h2 className="text-center text-3xl font-bold text-indigo-900">Gallery &amp; Activities</h2>
     <p className="mt-2 text-center text-slate-600">Moments from our school family</p>
-    <div className="mt-10 grid gap-5 md:grid-cols-2">
-      <figure className="overflow-hidden rounded-2xl bg-indigo-50 shadow-sm"><img src="/images/gallery-1.jpg" alt="Teachers and students together on the school lawn" className="h-80 w-full object-cover" /><figcaption className="p-3 text-center text-sm font-medium text-indigo-900">Teachers and students together</figcaption></figure>
-      <figure className="overflow-hidden rounded-2xl bg-indigo-50 shadow-sm"><img src="/images/gallery-2.jpg" alt="Group photo of our students" className="h-80 w-full object-cover" /><figcaption className="p-3 text-center text-sm font-medium text-indigo-900">Our students</figcaption></figure>
+    <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <figure className="overflow-hidden rounded-2xl bg-indigo-50 shadow-sm"><img src="/images/activity-3.jpg" alt="Students waving the Tricolour flag" className="h-64 w-full object-cover" /><figcaption className="p-3 text-center text-sm font-medium text-indigo-900">Tricolour flag celebration</figcaption></figure>
+      <figure className="overflow-hidden rounded-2xl bg-indigo-50 shadow-sm"><img src="/images/activity-2.jpg" alt="Children with rainbows and umbrellas at the Happy Monsoon event" className="h-64 w-full object-cover" /><figcaption className="p-3 text-center text-sm font-medium text-indigo-900">Happy Monsoon celebration</figcaption></figure>
+      <figure className="overflow-hidden rounded-2xl bg-indigo-50 shadow-sm"><img src="/images/activity-1.jpg" alt="Students sitting in a circle for an open-air activity" className="h-64 w-full object-cover" /><figcaption className="p-3 text-center text-sm font-medium text-indigo-900">Open-air activity session</figcaption></figure>
+      <figure className="overflow-hidden rounded-2xl bg-indigo-50 shadow-sm"><img src="/images/gallery-1.jpg" alt="Teachers and students together on the school lawn" className="h-64 w-full object-cover" /><figcaption className="p-3 text-center text-sm font-medium text-indigo-900">Teachers and students together</figcaption></figure>
+      <figure className="overflow-hidden rounded-2xl bg-indigo-50 shadow-sm"><img src="/images/gallery-2.jpg" alt="Group photo of our students" className="h-64 w-full object-cover" /><figcaption className="p-3 text-center text-sm font-medium text-indigo-900">Our students</figcaption></figure>
     </div>
     <p className="mt-4 text-center text-xs text-slate-500">More photos coming soon.</p>
   </div>
@@ -138,10 +142,10 @@ export default function Home() {
   <div className="mx-auto max-w-4xl px-4 py-16">
     <h2 className="text-center text-3xl font-bold text-indigo-900">Contact Us</h2>
     <div className="mt-8 grid gap-5 md:grid-cols-2">
-      <div className="rounded-2xl bg-indigo-50 p-6"><p className="font-semibold text-indigo-900">Gyan Jyoti Public School</p><p className="mt-1 text-sm text-slate-600">Mushkan Residential</p><p className="mt-3 text-sm text-slate-600">📍 Address: add school address here</p><p className="text-sm text-slate-600">📞 Phone: add phone number here</p></div>
+      <div className="rounded-2xl bg-indigo-50 p-6"><p className="font-semibold text-indigo-900">Gyan Jyoti Public School</p><p className="mt-1 text-sm text-slate-600">Mushkan Residential</p><p className="mt-3 text-sm text-slate-600">📍 Baheliya Bigha, Tekari, Gaya, Bihar</p><p className="text-sm text-slate-600">📞 Phone: add phone number here</p></div>
       <div className="flex flex-col justify-center gap-3 rounded-2xl bg-indigo-50 p-6">
         <a href="https://wa.me/910000000000?text=Hello%2C%20I%20want%20to%20know%20about%20admission" className="rounded-full bg-green-600 px-5 py-3 text-center font-semibold text-white hover:bg-green-700">💬 Chat on WhatsApp</a>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Gyan+Jyoti+Public+School" className="rounded-full border border-indigo-700 px-5 py-3 text-center font-semibold text-indigo-800 hover:bg-indigo-100">🗺️ Open in Google Maps</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Gyan+Jyoti+Public+School+Baheliya+Bigha+Tekari+Gaya+Bihar" className="rounded-full border border-indigo-700 px-5 py-3 text-center font-semibold text-indigo-800 hover:bg-indigo-100">🗺️ Open in Google Maps</a>
       </div>
     </div>
   </div>
@@ -150,7 +154,7 @@ export default function Home() {
 <footer className="bg-slate-900 text-slate-300">
   <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 md:grid-cols-3">
     <div><p className="font-bold text-white">Gyan Jyoti Public School</p><p className="text-sm">Mushkan Residential · Estd. 2016</p></div>
-    <div><p className="font-semibold text-white">Contact</p><p className="text-sm">Principal: Raushan Kumari · Director: Pramod Kumar</p><p className="text-sm">Address: add school address here</p><p className="text-sm">Phone: add phone number here</p></div>
+    <div><p className="font-semibold text-white">Contact</p><p className="text-sm">Principal: Raushan Kumari · Director: Pramod Kumar</p><p className="text-sm">Baheliya Bigha, Tekari, Gaya, Bihar</p><p className="text-sm">Phone: add phone number here</p></div>
     <div><p className="font-semibold text-white">Quick links</p><p className="text-sm"><a href="#features" className="hover:text-amber-300">Features</a> · <a href="#classes" className="hover:text-amber-300">Classes</a> · <a href="#admission" className="hover:text-amber-300">Admission</a></p></div>
   </div>
   <p className="border-t border-slate-700 py-4 text-center text-xs">© 2026 Gyan Jyoti Public School. All rights reserved.</p>
