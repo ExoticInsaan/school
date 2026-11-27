@@ -1,0 +1,212 @@
+School + Hostel Website & Fee Dashboard — Build Workflow Page 1
+School + Hostel Website
+& Fee Dashboard
+Complete build workflow: from setup to go-live
+Nov 27, 2026
+What we are building. One website for a school owner who runs both a school and a hostel. The
+public side has a separate page for the school and a separate page for the hostel. Behind a login
+sits a fee dashboard where the owner records payments, teachers see who has paid, and every
+parent sees whether their own child's fee is paid or pending.
+In one line: public website (School page + Hostel page) + secure login for Admin, Teacher and
+Parent + a fee dashboard that shows Paid / Partial / Pending / Overdue for each student, around
+4,000 students.
+1. The two halves of the project
+Half Who uses it What it contains
+Public website Anyone: parents, new
+admissions, visitors
+Home, School page, Hostel page, Gallery, Admission
+enquiry form, Contact with map and WhatsApp button
+Login portal Admin (owner), Teachers,
+Parents
+Student records, fee structure, payment entry, fee
+status dashboard, receipts, reports
+2. How the pieces fit together
+Parents
+own child only
+Teachers
+own class, view only
+Admin / Owner
+full control
+Website
+Next.js on Cloudflare
+Public pages + login
+Database
+Supabase Postgres
+Login + Rules
+Supabase Auth + RLS
+Everyone signs in through the same website. The database rules (RLS) decide what each person may see, so a
+parent can never open another family's fee details, even by changing the web address.
+
+School + Hostel Website & Fee Dashboard — Build Workflow Page 2
+3. Website structure
+One website, two clear sections. A visitor lands on the home page and chooses School or
+Hostel. Each section has its own page, photos and enquiry form.
+Page Content
+Home Welcome banner, two big buttons (School / Hostel), achievements, latest notices,
+Login button
+School page About, classes offered, faculty, facilities, results and toppers, gallery, school fee
+overview, admission enquiry
+Hostel page Rooms and capacity, boys / girls blocks, mess menu, daily routine, safety and rules,
+hostel fee overview, photos, hostel enquiry
+Admissions Online enquiry form for school or hostel. Submissions are saved and shown to the
+owner in the admin panel
+Gallery and
+Notices
+Photos of events, holiday notices, circulars
+Contact Address, Google Map, phone, WhatsApp click-to-chat
+Login One login page for Admin, Teacher and Parent. After login each person lands on their
+own dashboard
+4. Who can do what
+Role Can see Can do
+Admin (owner) Everything: all students, all fees,
+reports
+Add students and parents, set fee structure,
+record payments, print receipts, upload Excel
+lists, manage notices
+Teacher Fee status of students in their
+assigned class only
+View only. Cannot edit or delete any payment
+Parent Only their own child (or children, if
+more than one)
+View fee status, payment history, balance, due
+dates, download receipts
+Login method for parents. Use Admission number + password (or email + password). Avoid
+phone-OTP login in version 1, because every OTP SMS costs money.
+5. The fee dashboard
+The dashboard is the heart of the project. Fee heads are kept separate (school tuition, hostel, bus,
+exam), so a student who is in both school and hostel shows both on one screen.
+5.1 How a payment travels
+Admin adds
+student + fees
+Fee entry
+saved
+Status auto
+updates
+Parent sees
+Paid / Pending
+Receipt
+PDF
+
+School + Hostel Website & Fee Dashboard — Build Workflow Page 3
+5.2 What the parent sees (sample screen)
+Student: Aarav Sharma Class: 8-A Admission no: 2024/0318 Type: School + Hostel
+Fee head Amount Paid Balance Due date Status
+Tuition (Term 1) ₹12,000 ₹12,000 ₹0 10 Apr PAID
+Tuition (Term 2) ₹12,000 ₹6,000 ₹6,000 10 Aug PARTIAL
+Hostel (Term 2) ₹18,000 ₹0 ₹18,000 10 Aug OVERDUE
+Exam fee ₹1,500 ₹0 ₹1,500 15 Dec PENDING
+Total due: ₹43,500 Paid: ₹18,000 Balance: ₹25,500
+5.3 Status rules (calculated automatically)
+Status Rule
+PAID Amount paid is equal to or more than the fee amount
+PARTIAL Some amount is paid, balance remains
+PENDING Nothing paid yet and the due date has not passed
+OVERDUE Balance remains and the due date has passed
+5.4 Admin and teacher views
+• Admin: search by name or admission number, filter by class, section, school or hostel, and see a
+class-wise and month-wise pending list. Record a payment in under 20 seconds: choose student,
+fee head, amount, mode (cash / UPI / cheque), save.
+• Teacher: a simple list of their class with a coloured status next to each name. Useful for
+reminding parents. No edit buttons.
+• Reports: total collected today / this month, total pending, top defaulters, export to Excel.
+6. Database design
+Eight tables are enough for version 1. For 4,000 students, a full year of fee records is roughly 50 MB
+or less (rough estimate), far below the 500 MB free limit.
+Table Holds Key columns
+profiles Every login account user id, role (admin / teacher / parent), name,
+phone
+classes Class and section list class name, section
+students One row per student admission no, name, class, type (school / hostel /
+both), parent id
+teacher_classes Which teacher sees which class teacher id, class id
+fee_structure Fee heads per class and type class, fee head, amount, due date
+fee_items Fees actually due for a student student id, fee head, amount, due date
+payments Every payment received student id, fee item id, amount, mode, date,
+receipt no, entered by
+
+School + Hostel Website & Fee Dashboard — Build Workflow Page 4
+Table Holds Key columns
+enquiries Admission and hostel enquiries
+from the website
+name, phone, interested in (school / hostel),
+message, date
+Security rules (RLS): a parent can read only rows where the student belongs to them; a teacher
+can read only students of their assigned classes; only the admin can insert or change payments.
+Payments are never deleted, only reversed with a note, so there is always an audit trail.
+Keeping it fast at 4,000 students: add database indexes on student id, class and payment date;
+show lists 50 rows at a time (pagination); generate receipt PDFs on demand instead of storing
+them; store photos on Cloudflare rather than in the database.
+7. Build phases
+Realistic effort for part-time work is about 4 to 6 weeks (estimate). Each phase ends with something
+you can show the client.
+Phase 1: Setup and first deploy
+Accounts (GitHub, Cloudflare, Supabase), create Next.js app, push to GitHub, deploy a placeholder
+site on Cloudflare. Result: a live address that updates on every push.
+Phase 2: Public website
+Home, School page, Hostel page, gallery, contact, admission enquiry form saving into the enquiries
+table. Mobile-first design with the school's logo and colours. Result: a demo the client can open on
+his phone.
+Phase 3: Database and login
+Create the eight tables, set up Supabase Auth, three roles, and the RLS rules. Test with fake parent,
+teacher and admin accounts. Result: each role sees only its own data.
+Phase 4: Fee dashboard
+Fee structure, assigning fees to students, payment entry form, status calculation, parent
+dashboard, teacher class view, receipt PDF. Result: the full flow in section 5 works end to end.
+Phase 5: Data, reports and testing
+Bulk upload of students and parents from Excel, pending reports, export to Excel, test on real
+phones with real-size data (4,000 test students), fix slow pages.
+Phase 6: Go-live and handover
+Connect the school's domain, move Supabase to Pro, add the keep-alive ping as a backup, create
+the real admin account, train the owner and staff (short video and one-page guide).
+8. Running costs
+Prices change, so recheck before quoting the client.
+Item Plan Cost Note
+Hosting Cloudflare (free tier) ₹0 Commercial use allowed. Vercel's
+free plan is non-commercial only, so
+avoid it for client work
+Database + login Supabase Free while
+building
+$0 Pauses after 1 week of inactivity;
+fine for demo
+
+School + Hostel Website & Fee Dashboard — Build Workflow Page 5
+Item Plan Cost Note
+Database + login Supabase Pro at
+go-live
+$25 / month (about
+₹2,200)
+No pause, bigger limits, better for
+4,000 students on due dates
+Domain Any registrar about ₹700-1,000 /
+year
+Renews yearly
+Online payment
+(optional)
+Razorpay or similar about 2% + GST
+per payment
+Only if the client wants parents to
+pay online. Verify the current rate
+SMS / WhatsApp
+reminders
+(optional)
+Provider of choice Per message Skip in version 1
+Tip: put hosting, database and domain inside a monthly or yearly maintenance fee paid by the
+client, so no subscription comes out of your own pocket.
+9. Go-live checklist
+• Supabase on Pro plan; keep-alive ping running as a backup
+• Row-level security tested: parent A cannot open parent B's child
+• Teacher accounts are view-only
+• Admin password is strong; only the owner and one trusted staff member have admin access
+• Database backup option confirmed and the owner knows who holds the accounts
+• Real students imported and a sample of 20 fee records checked against the school's register
+• Tested on a cheap Android phone and on slow mobile data
+• Short training done; one-page guide for parents on how to log in
+10. Scope: what is and is not in version 1
+Included Not included (can be added later)
+Public website with School and Hostel pages Attendance and marks / report cards
+Admin, Teacher, Parent login SMS / WhatsApp automatic reminders
+Fee structure, payment entry, status
+dashboard
+Online payment gateway for parents
+Receipts (PDF) and Excel export Mobile app (the website works on phones)
+Bulk upload of students from Excel Bus tracking, library, timetable
