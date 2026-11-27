@@ -9,6 +9,7 @@ export default function Home() {
     </a>
     <nav className="hidden gap-6 text-sm font-medium text-slate-700 md:flex">
       <a href="#about" className="hover:text-indigo-700">About</a>
+      <a href="#leadership" className="hover:text-indigo-700">Leadership</a>
       <a href="#features" className="hover:text-indigo-700">Features</a>
       <a href="#classes" className="hover:text-indigo-700">Classes</a>
       <a href="#admission" className="hover:text-indigo-700">Admission</a>
@@ -43,6 +44,16 @@ export default function Home() {
   <div className="mx-auto max-w-4xl px-4 py-16 text-center">
     <h2 className="text-3xl font-bold text-indigo-900">About Our School</h2>
     <p className="mt-4 text-slate-600">Since 2016, Mushkan Residential Gyan Jyoti Public School has been helping children grow in knowledge and character. We teach from Nursery to Class 8 in both English and Hindi medium, with special attention to every child, including those who need extra support.</p>
+  </div>
+</section>
+
+<section id="leadership" className="bg-white">
+  <div className="mx-auto max-w-4xl px-4 py-16">
+    <h2 className="text-center text-3xl font-bold text-indigo-900">Our Leadership</h2>
+    <div className="mt-10 grid gap-6 sm:grid-cols-2">
+      <div className="rounded-2xl bg-white p-6 text-center shadow-sm"><img src="/images/principal.jpg" alt="Raushan Kumari" className="mx-auto h-40 w-40 rounded-full border-4 border-amber-300 object-cover" /><h3 className="mt-4 text-xl font-bold text-indigo-900">Raushan Kumari</h3><p className="font-semibold text-amber-600">Principal</p><p className="text-sm text-slate-500">प्रधानाचार्या</p></div>
+      <div className="rounded-2xl bg-white p-6 text-center shadow-sm"><img src="/images/director.jpg" alt="Pramod Kumar" className="mx-auto h-40 w-40 rounded-full border-4 border-amber-300 object-cover" /><h3 className="mt-4 text-xl font-bold text-indigo-900">Pramod Kumar</h3><p className="font-semibold text-amber-600">Director</p><p className="text-sm text-slate-500">निदेशक</p></div>
+    </div>
   </div>
 </section>
 
@@ -101,7 +112,7 @@ export default function Home() {
 <footer id="contact" className="bg-slate-900 text-slate-300">
   <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 md:grid-cols-3">
     <div><p className="font-bold text-white">Gyan Jyoti Public School</p><p className="text-sm">Mushkan Residential · Estd. 2016</p></div>
-    <div><p className="font-semibold text-white">Contact</p><p className="text-sm">Address: add school address here</p><p className="text-sm">Phone: add phone number here</p></div>
+    <div><p className="font-semibold text-white">Contact</p><p className="text-sm">Principal: Raushan Kumari · Director: Pramod Kumar</p><p className="text-sm">Address: add school address here</p><p className="text-sm">Phone: add phone number here</p></div>
     <div><p className="font-semibold text-white">Quick links</p><p className="text-sm"><a href="#features" className="hover:text-amber-300">Features</a> · <a href="#classes" className="hover:text-amber-300">Classes</a> · <a href="#admission" className="hover:text-amber-300">Admission</a></p></div>
   </div>
   <p className="border-t border-slate-700 py-4 text-center text-xs">© 2026 Gyan Jyoti Public School. All rights reserved.</p>
