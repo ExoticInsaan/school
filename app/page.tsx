@@ -7,11 +7,13 @@ export default function Home() {
       <span className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-700 text-lg text-white">🪔</span>
       <span className="leading-tight"><span className="block text-sm font-bold text-indigo-900">Gyan Jyoti Public School</span><span className="block text-xs text-slate-500">Mushkan Residential · Estd. 2016</span></span>
     </a>
-    <nav className="hidden gap-6 text-sm font-medium text-slate-700 md:flex">
+    <nav className="hidden gap-5 text-sm font-medium text-slate-700 md:flex">
       <a href="#about" className="hover:text-indigo-700">About</a>
       <a href="#leadership" className="hover:text-indigo-700">Leadership</a>
       <a href="#features" className="hover:text-indigo-700">Features</a>
       <a href="#classes" className="hover:text-indigo-700">Classes</a>
+      <a href="#gallery" className="hover:text-indigo-700">Gallery</a>
+      <a href="#notices" className="hover:text-indigo-700">Notices</a>
       <a href="#admission" className="hover:text-indigo-700">Admission</a>
       <a href="#contact" className="hover:text-indigo-700">Contact</a>
     </nav>
@@ -94,6 +96,29 @@ export default function Home() {
   </div>
 </section>
 
+<section id="gallery" className="bg-white">
+  <div className="mx-auto max-w-6xl px-4 py-16">
+    <h2 className="text-center text-3xl font-bold text-indigo-900">Gallery</h2>
+    <p className="mt-2 text-center text-slate-600">Moments from our school family</p>
+    <div className="mt-10 grid gap-5 md:grid-cols-2">
+      <figure className="overflow-hidden rounded-2xl bg-indigo-50 shadow-sm"><img src="/images/gallery-1.jpg" alt="Teachers and students together on the school lawn" className="h-80 w-full object-cover" /><figcaption className="p-3 text-center text-sm font-medium text-indigo-900">Teachers and students together</figcaption></figure>
+      <figure className="overflow-hidden rounded-2xl bg-indigo-50 shadow-sm"><img src="/images/gallery-2.jpg" alt="Group photo of our students" className="h-80 w-full object-cover" /><figcaption className="p-3 text-center text-sm font-medium text-indigo-900">Our students</figcaption></figure>
+    </div>
+    <p className="mt-4 text-center text-xs text-slate-500">More photos coming soon.</p>
+  </div>
+</section>
+
+<section id="notices" className="bg-indigo-50">
+  <div className="mx-auto max-w-3xl px-4 py-16">
+    <h2 className="text-center text-3xl font-bold text-indigo-900">Latest Notices</h2>
+    <ul className="mt-8 space-y-3">
+      <li className="flex gap-4 rounded-xl bg-white p-4 shadow-sm"><span className="rounded-lg bg-amber-100 px-3 py-2 text-center text-xs font-bold text-amber-900">NEW</span><div><p className="font-semibold text-indigo-900">Admission is going on for Nursery to Class 8</p><p className="text-sm text-slate-600">Registration is free. Visit the school or send an enquiry.</p></div></li>
+      <li className="flex gap-4 rounded-xl bg-white p-4 shadow-sm"><span className="rounded-lg bg-indigo-100 px-3 py-2 text-center text-xs font-bold text-indigo-900">INFO</span><div><p className="font-semibold text-indigo-900">Weekly test every week</p><p className="text-sm text-slate-600">Progress reports are shared with parents weekly.</p></div></li>
+      <li className="flex gap-4 rounded-xl bg-white p-4 shadow-sm"><span className="rounded-lg bg-indigo-100 px-3 py-2 text-center text-xs font-bold text-indigo-900">INFO</span><div><p className="font-semibold text-indigo-900">Sample notice (edit in admin panel later)</p><p className="text-sm text-slate-600">Holiday notices and circulars will appear here.</p></div></li>
+    </ul>
+  </div>
+</section>
+
 <section id="admission" className="bg-indigo-900">
   <div className="mx-auto max-w-2xl px-4 py-16">
     <h2 className="text-center text-3xl font-bold text-white">Admission Enquiry</h2>
@@ -109,7 +134,20 @@ export default function Home() {
   </div>
 </section>
 
-<footer id="contact" className="bg-slate-900 text-slate-300">
+<section id="contact" className="bg-white">
+  <div className="mx-auto max-w-4xl px-4 py-16">
+    <h2 className="text-center text-3xl font-bold text-indigo-900">Contact Us</h2>
+    <div className="mt-8 grid gap-5 md:grid-cols-2">
+      <div className="rounded-2xl bg-indigo-50 p-6"><p className="font-semibold text-indigo-900">Gyan Jyoti Public School</p><p className="mt-1 text-sm text-slate-600">Mushkan Residential</p><p className="mt-3 text-sm text-slate-600">📍 Address: add school address here</p><p className="text-sm text-slate-600">📞 Phone: add phone number here</p></div>
+      <div className="flex flex-col justify-center gap-3 rounded-2xl bg-indigo-50 p-6">
+        <a href="https://wa.me/910000000000?text=Hello%2C%20I%20want%20to%20know%20about%20admission" className="rounded-full bg-green-600 px-5 py-3 text-center font-semibold text-white hover:bg-green-700">💬 Chat on WhatsApp</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Gyan+Jyoti+Public+School" className="rounded-full border border-indigo-700 px-5 py-3 text-center font-semibold text-indigo-800 hover:bg-indigo-100">🗺️ Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer className="bg-slate-900 text-slate-300">
   <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 md:grid-cols-3">
     <div><p className="font-bold text-white">Gyan Jyoti Public School</p><p className="text-sm">Mushkan Residential · Estd. 2016</p></div>
     <div><p className="font-semibold text-white">Contact</p><p className="text-sm">Principal: Raushan Kumari · Director: Pramod Kumar</p><p className="text-sm">Address: add school address here</p><p className="text-sm">Phone: add phone number here</p></div>
