@@ -11,7 +11,7 @@ One website for a school owner who runs both a school and a hostel.
 - Supabase (Postgres, Auth, Row-Level Security)
 
 ## Build phases
-1. Setup and first deploy  <-- current
+1. Setup and first deploy  <-- current (Next.js + Tailwind scaffolded)
 2. Public website
 3. Database and login
 4. Fee dashboard
@@ -19,3 +19,12 @@ One website for a school owner who runs both a school and a hostel.
 6. Go-live and handover
 
 See `docs/School_Hostel_Website_Workflow.pdf` for the full workflow.
+
+## Run locally
+```
+npm install
+npm run dev
+```
+Open http://localhost:3000
+
+_Scope for now: school pages only (hostel skipped)._
