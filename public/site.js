@@ -7,7 +7,7 @@
     'English & Hindi medium education with experienced teachers, weekly tests and a safe, caring campus.':'अनुभवी शिक्षकों, साप्ताहिक परीक्षा और सुरक्षित, स्नेहपूर्ण परिसर के साथ अंग्रेज़ी व हिंदी माध्यम की शिक्षा।',
     'Apply for Admission':'प्रवेश के लिए आवेदन करें','Why our school':'हमारा विद्यालय क्यों',
     'Years of trust':'वर्षों का भरोसा','Classes':'कक्षाएँ','Mediums':'माध्यम','Tutor support':'ट्यूटर सहायता',
-    'About Our School':'हमारे विद्यालय के बारे में','Our Leadership':'हमारा नेतृत्व','Principal':'प्रधानाचार्या','Director':'निदेशक',
+    'About Our School':'हमारे विद्यालय के बारे में','Our Leadership':'हमारा नेतृत्व','Message from the Principal':'प्रधानाचार्या का संदेश','Message from the Director':'निदेशक का संदेश','Principal':'प्रधानाचार्या','Director':'निदेशक',
     'Our Features':'हमारी विशेषताएँ','Our School Facilities':'हमारे विद्यालय की सुविधाएँ','Our Commitment':'हमारी प्रतिबद्धता','Classes Offered':'उपलब्ध कक्षाएँ','Gallery & Activities':'गैलरी और गतिविधियाँ',
     'Latest Notices':'नवीनतम सूचनाएँ','Admission Enquiry':'प्रवेश पूछताछ','Send Enquiry':'पूछताछ भेजें','Contact Us':'संपर्क करें'
   };
