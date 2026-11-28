@@ -5,8 +5,8 @@ export default function Page() {
   <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-amber-400/10 blur-3xl"></div>
   <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 py-16 md:grid-cols-2 md:py-24">
     <div className="reveal">
-      <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-wide text-amber-200"><span className="h-2 w-2 animate-pulse rounded-full bg-amber-400"></span>Admission is Going On · नामांकन फ्री</p>
-      <h1 className="font-serif text-4xl font-bold leading-tight md:text-6xl">Where Learning Becomes a <span className="text-amber-300">Light</span></h1>
+      <p className="mb-4 text-sm font-semibold tracking-wide text-amber-300">📍 Baheliya Bigha, Tekari, Gaya, Bihar</p>
+      <h1 className="font-serif text-4xl font-bold leading-tight md:text-6xl">Gyan Jyoti <span className="text-amber-300">Public School</span></h1>
       <p className="mt-3 text-lg text-amber-100">Mushkan Residential · Class Nursery to 8th</p>
       <p className="mt-4 max-w-lg text-indigo-100">English &amp; Hindi medium education with experienced teachers, weekly tests and a safe, caring campus.</p>
       <div className="mt-8 flex flex-wrap gap-3">
