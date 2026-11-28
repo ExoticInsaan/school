@@ -7,7 +7,7 @@ One website for a school owner who runs both a school and a hostel.
 - **Fee dashboard:** Paid / Partial / Pending / Overdue per student (~4,000 students)
 
 ## Stack
-- Next.js (hosted on Cloudflare)
+- Next.js (hosted on Vercel)
 - Supabase (Postgres, Auth, Row-Level Security)
 
 ## Build phases
