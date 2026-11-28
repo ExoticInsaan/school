@@ -73,6 +73,17 @@ async function importOne(
   const parent_name = String(row.parent_name ?? "").trim() || `Parent of ${student_name}`;
   const parent_phone = String(row.parent_phone ?? "").trim() || null;
   const sibling = String(row.sibling_of ?? "").trim();
+  const father_name = String(row.parent_name ?? "").trim() || null;
+
+  // Admin-only mode: just keep the student's record (with father's name and phone). No login is created.
+  if (!FEATURES.parentPortal) {
+    const { error } = await db.from("students").insert({
+      admission_no, full_name: student_name, roll_no: String(row.roll_no ?? "").trim() || null,
+      class_id: classId, student_type: type, father_name, parent_phone, parent_id: null,
+    });
+    if (error) return { ...base, status: "error", message: "Could not save student" };
+    return { ...base, status: "created" };
+  }
 
   // Same father name + same phone as an existing parent login = brother/sister, share that login.
   let matchedParentId: string | null = null;
@@ -113,7 +124,7 @@ async function importOne(
   }
 
   const { error: sErr } = await db.from("students").insert({
-    admission_no, full_name: student_name, roll_no: String(row.roll_no ?? "").trim() || null, class_id: classId, student_type: type, parent_id: parentId,
+    admission_no, full_name: student_name, roll_no: String(row.roll_no ?? "").trim() || null, class_id: classId, student_type: type, parent_id: parentId, father_name, parent_phone,
   });
   if (sErr) {
     if (createdUserId) await authAdmin.deleteUser(createdUserId);

@@ -18,8 +18,8 @@ export default function AddStudentForm() {
           <option value="hostel">Hostel only</option>
           <option value="both">School + Hostel</option>
         </select>
-        <input name="parent_name" placeholder="Parent name" className={input} />
-        <input name="parent_phone" placeholder="Parent phone" className={input} />
+        <input name="parent_name" placeholder="Father’s name" className={input} />
+        <input name="parent_phone" placeholder="Phone number" className={input} />
         {FEATURES.parentPortal && <input name="password" placeholder="Password (blank = auto)" className={input} />}
       </div>
       {FEATURES.parentPortal && <input name="sibling_of" placeholder="Second child? Enter the first child's admission no (reuses the same parent login)" className={input} />}

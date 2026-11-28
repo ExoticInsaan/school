@@ -10,11 +10,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
   const supabase = await createClient();
   let query = supabase
     .from("students")
-    .select("id, admission_no, roll_no, full_name, student_type, classes(class_name, section)", { count: "exact" })
+    .select("id, admission_no, roll_no, full_name, student_type, father_name, parent_phone, classes(class_name, section)", { count: "exact" })
     .order("admission_no")
     .range((p - 1) * PAGE, p * PAGE - 1);
   const term = q.replace(/[%,()]/g, "").trim();
-  if (term) query = query.or(`full_name.ilike.%${term}%,admission_no.ilike.%${term}%`);
+  if (term) query = query.or(`full_name.ilike.%${term}%,admission_no.ilike.%${term}%,father_name.ilike.%${term}%,parent_phone.ilike.%${term}%`);
   const { data: students, count } = await query;
   const pages = Math.max(1, Math.ceil((count ?? 0) / PAGE));
 
@@ -38,14 +38,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
 
         <div className="rounded-2xl bg-white p-5 shadow ring-1 ring-indigo-100">
           <form className="mb-4 flex gap-2">
-            <input name="q" defaultValue={q} placeholder="Search by name or admission number"
+            <input name="q" defaultValue={q} placeholder="Search by name, admission number, father or phone"
               className="w-full max-w-sm rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             <button className="rounded-lg bg-indigo-900 px-4 py-2 text-sm font-semibold text-white">Search</button>
           </form>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="text-xs uppercase text-slate-500">
-                <tr><th className="py-2">Admission no</th><th>Name</th><th>Class</th><th>Roll no</th><th>Type</th></tr>
+                <tr><th className="py-2">Admission no</th><th>Name</th><th>Class</th><th>Roll no</th><th>Father</th><th>Phone</th><th>Type</th></tr>
               </thead>
               <tbody>
                 {(students ?? []).map((s) => {
@@ -56,12 +56,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
                       <td>{s.full_name}</td>
                       <td>{c ? `${c.class_name}-${c.section}` : "—"}</td>
                       <td>{s.roll_no ?? "—"}</td>
+                      <td>{s.father_name ?? "—"}</td>
+                      <td>{s.parent_phone ?? "—"}</td>
                       <td className="capitalize">{s.student_type}</td>
                     </tr>
                   );
                 })}
                 {!students?.length && (
-                  <tr><td colSpan={5} className="py-6 text-center text-slate-500">No students yet.</td></tr>
+                  <tr><td colSpan={7} className="py-6 text-center text-slate-500">No students yet.</td></tr>
                 )}
               </tbody>
             </table>

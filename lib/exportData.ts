@@ -44,6 +44,7 @@ type ClassRow = { id: number; class_name: string; section: string };
 type StudentRow = {
   id: number; admission_no: string; full_name: string; class_id: number | null;
   student_type: string | null; parent_id: string | null; active: boolean; created_at: string; roll_no: string | null;
+  father_name: string | null; parent_phone: string | null;
 };
 type ProfileRow = { id: string; role: string; full_name: string; phone: string | null; login_email: string | null };
 
@@ -54,7 +55,7 @@ async function loadClasses(db: Db) {
 const loadStudents = (db: Db) =>
   fetchAll<StudentRow>((a, b) =>
     db.from("students")
-      .select("id, admission_no, full_name, class_id, student_type, parent_id, active, created_at, roll_no")
+      .select("id, admission_no, full_name, class_id, student_type, parent_id, active, created_at, roll_no, father_name, parent_phone")
       .order("id").range(a, b) as unknown as Page<StudentRow>);
 const loadProfiles = (db: Db, role: "parent" | "teacher") =>
   fetchAll<ProfileRow>((a, b) =>
@@ -69,7 +70,9 @@ function dateFilter<Q extends { gte: (c: string, v: string) => Q; lte: (c: strin
 // ---------------------------------------------------------------- sheets
 
 export async function studentsSheet(db: Db): Promise<Sheet> {
-  const [students, classes, parents] = await Promise.all([loadStudents(db), loadClasses(db), loadProfiles(db, "parent")]);
+  const [students, classes, parents] = await Promise.all([
+    loadStudents(db), loadClasses(db), FEATURES.parentPortal ? loadProfiles(db, "parent") : Promise.resolve([] as ProfileRow[]),
+  ]);
   const parentById = new Map(parents.map((p) => [p.id, p]));
   const rows = students
     .map((s) => ({ s, c: s.class_id ? classes.get(s.class_id) : undefined, p: s.parent_id ? parentById.get(s.parent_id) : undefined }))
@@ -81,7 +84,7 @@ export async function studentsSheet(db: Db): Promise<Sheet> {
       header(["Admission No", "Student Name", "Class", "Section", "Roll No", "Father / Parent Name", "Phone", "Type", "Active", "Admitted On"]),
       ...rows.map(({ s, c, p }) => [
         s.admission_no, s.full_name, c?.class_name ?? "", c?.section ?? "", clean(s.roll_no),
-        p?.full_name ?? "", clean(p?.phone), clean(s.student_type), s.active ? "Yes" : "No", s.created_at.slice(0, 10),
+        s.father_name ?? p?.full_name ?? "", clean(s.parent_phone ?? p?.phone), clean(s.student_type), s.active ? "Yes" : "No", s.created_at.slice(0, 10),
       ]),
     ],
   };
