@@ -1,9 +1,10 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 export type Role = "admin" | "teacher" | "parent";
 
-export async function getSessionProfile() {
+export const getSessionProfile = cache(async () => {
   const supabase = await createClient();
   const {
     data: { user },
@@ -17,7 +18,7 @@ export async function getSessionProfile() {
     .single();
 
   return profile ? { user, profile } : null;
-}
+});
 
 /** Use at the top of a role's pages: sends other people back to their own area. */
 export async function requireRole(role: Role) {

@@ -41,9 +41,9 @@ export async function middleware(request: NextRequest) {
   );
 
   // Refreshes the session cookie and tells us whether someone is signed in.
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Reads and refreshes the session cookie without a network call (pages still verify with the server).
+  const { data: auth } = await supabase.auth.getClaims();
+  const user = auth?.claims ?? null;
 
   const path = request.nextUrl.pathname;
   const isProtected = PROTECTED.some((p) => path === p || path.startsWith(p + "/"));

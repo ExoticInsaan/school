@@ -7,7 +7,7 @@ import { FEATURES } from "@/lib/features";
 export default function AddStudentForm() {
   return (
     <ActionForm action={addStudent} submitLabel="Add student" className="space-y-3">
-      <div className="grid gap-3 md:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
         <input name="admission_no" required placeholder="Admission no *" className={input} />
         <input name="student_name" required placeholder="Student name *" className={input} />
         <input name="class_name" required placeholder="Class * (e.g. 8 or 8-A)" className={input} />

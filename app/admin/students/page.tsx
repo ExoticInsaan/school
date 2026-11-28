@@ -42,7 +42,30 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
               className="w-full max-w-sm rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             <button className="rounded-lg bg-indigo-900 px-4 py-2 text-sm font-semibold text-white">Search</button>
           </form>
-          <div className="overflow-x-auto">
+          <div className="space-y-3 md:hidden">
+            {(students ?? []).map((s) => {
+              const c = Array.isArray(s.classes) ? s.classes[0] : s.classes;
+              return (
+                <div key={s.id} className="rounded-xl border border-slate-200 p-4 text-sm">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="font-bold text-indigo-950">{s.full_name}</p>
+                    <span className="shrink-0 rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-semibold capitalize text-indigo-900">{s.student_type}</span>
+                  </div>
+                  <p className="mt-1 text-slate-600">
+                    Adm. {s.admission_no} · Class {c ? `${c.class_name}-${c.section}` : "—"}{s.roll_no ? ` · Roll ${s.roll_no}` : ""}
+                  </p>
+                  {(s.father_name || s.parent_phone) && (
+                    <p className="mt-1 text-slate-600">
+                      {s.father_name ?? ""}{" "}
+                      {s.parent_phone && <a href={`tel:+91${s.parent_phone}`} className="font-semibold text-indigo-900 underline">{s.parent_phone}</a>}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+            {!students?.length && <p className="py-6 text-center text-slate-500">No students yet.</p>}
+          </div>
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full text-left text-sm">
               <thead className="text-xs uppercase text-slate-500">
                 <tr><th className="py-2">Admission no</th><th>Name</th><th>Class</th><th>Roll no</th><th>Father</th><th>Phone</th><th>Type</th></tr>
