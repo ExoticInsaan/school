@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { readSheet } from "read-excel-file/browser";
-import { importStudents, type ImportResult, type StudentRow } from "@/app/admin/actions";
+import { applyFeesAfterImport, importStudents, type ImportResult, type StudentRow } from "@/app/admin/actions";
 
 const norm = (h: unknown) => String(h ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const MAP: Record<string, keyof StudentRow> = {
@@ -55,6 +55,7 @@ export default function UploadStudents() {
       const res = await importStudents(rows.slice(i, i + BATCH));
       setResults((prev) => [...prev, ...res]);
     }
+    await applyFeesAfterImport();
     setBusy(false);
   }
 

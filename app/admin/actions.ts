@@ -130,6 +130,13 @@ export async function importStudents(rows: StudentRow[]): Promise<ImportResult[]
   return results;
 }
 
+/** Called once after a spreadsheet import so new students get their fees. */
+export async function applyFeesAfterImport() {
+  await requireRole("admin");
+  await createAdminClient().rpc("apply_fee_structure", {});
+  revalidatePath("/admin/fees");
+}
+
 export type FormState = { ok?: boolean; message?: string; password?: string } | null;
 
 export async function addStudent(_prev: FormState, fd: FormData): Promise<FormState> {
@@ -149,6 +156,7 @@ export async function addStudent(_prev: FormState, fd: FormData): Promise<FormSt
     };
     return [await importOne(db, row, new Map())];
   })();
+  if (r.status === "created") await db.rpc("apply_fee_structure", {});
   revalidatePath("/admin/students");
   if (r.status === "created")
     return {
