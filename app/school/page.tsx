@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Our School | Gyan Jyoti Public Schoo
 export default function Page() {
   return (
     <>
-<section className="bg-gradient-to-br from-indigo-950 to-indigo-800 text-white"><div className="reveal mx-auto max-w-6xl px-4 py-14 text-center"><p className="text-xs font-semibold uppercase tracking-widest text-amber-300">Mushkan Residential · Estd. 2016</p><h1 className="mt-2 font-serif text-4xl font-bold md:text-5xl">Our School</h1><p className="mx-auto mt-3 max-w-xl text-indigo-100">Nursery to Class 8 · English &amp; Hindi medium</p></div></section>
+<section className="bg-gradient-to-br from-indigo-950 to-indigo-800 text-white"><div className="reveal mx-auto max-w-6xl px-4 py-14 text-center"><div className="mb-6 text-left"><a href="/" className="group inline-flex items-center gap-2 rounded-full border border-amber-300/50 px-4 py-1.5 text-sm font-semibold text-amber-200 transition hover:bg-amber-400 hover:text-indigo-950"><span className="transition-transform group-hover:-translate-x-1">←</span>Back to Home</a></div><p className="text-xs font-semibold uppercase tracking-widest text-amber-300">Mushkan Residential · Estd. 2016</p><h1 className="mt-2 font-serif text-4xl font-bold md:text-5xl">Our School</h1><p className="mx-auto mt-3 max-w-xl text-indigo-100">Nursery to Class 8 · English &amp; Hindi medium</p></div></section>
 <section id="about" className="bg-indigo-50">
   <div className="reveal mx-auto max-w-4xl px-4 py-16 text-center">
     <h2 className="text-3xl font-bold text-indigo-900">About Our School</h2>
