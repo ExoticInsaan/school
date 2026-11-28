@@ -1,7 +1,7 @@
 (function () {
   document.documentElement.classList.add('js');
   var D = {
-    'Back to Home':'मुख्य पृष्ठ पर वापस','Home':'मुख्य पृष्ठ','School':'विद्यालय','Admission':'प्रवेश','Our School':'हमारा विद्यालय','Explore Our School':'हमारे विद्यालय को जानें','Apply Now':'अभी आवेदन करें','How to apply':'आवेदन कैसे करें','Learn more →':'और जानें →','Sign in':'साइन इन','Parent':'अभिभावक','Teacher':'शिक्षक','Admin':'एडमिन',
+    'Back to Home':'मुख्य पृष्ठ पर वापस','Gyan Jyoti Public School':'ज्ञान ज्योति पब्लिक स्कूल','Home':'मुख्य पृष्ठ','School':'विद्यालय','Admission':'प्रवेश','Our School':'हमारा विद्यालय','Explore Our School':'हमारे विद्यालय को जानें','Apply Now':'अभी आवेदन करें','How to apply':'आवेदन कैसे करें','Learn more →':'और जानें →','Sign in':'साइन इन','Parent':'अभिभावक','Teacher':'शिक्षक','Admin':'एडमिन',
     'About':'हमारे बारे में','Features':'विशेषताएँ','Classes':'कक्षाएँ','Gallery':'गैलरी','Notices':'सूचनाएँ','Contact':'संपर्क','Login':'लॉगिन',
     'Where Learning Becomes a':'जहाँ शिक्षा बनती है','Light':'रोशनी',
     'English & Hindi medium education with experienced teachers, weekly tests and a safe, caring campus.':'अनुभवी शिक्षकों, साप्ताहिक परीक्षा और सुरक्षित, स्नेहपूर्ण परिसर के साथ अंग्रेज़ी व हिंदी माध्यम की शिक्षा।',
