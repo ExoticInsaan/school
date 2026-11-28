@@ -7,9 +7,9 @@ export default function Page() {
     <>
 <section className="bg-gradient-to-br from-indigo-950 to-indigo-800 text-white"><div className="reveal mx-auto max-w-6xl px-4 py-14 text-center"><div className="mb-6 text-left"><a href="/" className="group inline-flex items-center gap-2 rounded-full border border-amber-300/50 px-4 py-1.5 text-sm font-semibold text-amber-200 transition hover:bg-amber-400 hover:text-indigo-950"><span className="transition-transform group-hover:-translate-x-1">←</span>Back to Home</a></div><p className="text-xs font-semibold uppercase tracking-widest text-amber-300">Mushkan Residential · Estd. 2016</p><h1 className="mt-2 font-serif text-4xl font-bold md:text-5xl">Our School</h1><p className="mx-auto mt-3 max-w-xl text-indigo-100">Nursery to Class 8 · English &amp; Hindi medium</p></div></section>
 <section id="about" className="bg-indigo-50">
-  <div className="reveal mx-auto max-w-4xl px-4 py-16 text-center">
-    <h2 className="text-3xl font-bold text-indigo-900">About Our School</h2>
-    <p className="mt-4 text-slate-600">Since 2016, Mushkan Residential Gyan Jyoti Public School has been helping children grow in knowledge and character. We teach from Nursery to Class 8 in both English and Hindi medium, with special attention to every child, including those who need extra support. Separate hostels for boys and girls provide a safe, disciplined residential environment for students.</p>
+  <div className="reveal mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:grid-cols-2">
+    <div><h2 className="font-serif text-3xl font-bold text-indigo-900 md:text-4xl">About Our School</h2><div className="mt-3 h-1 w-14 rounded bg-amber-400"></div><p className="mt-5 leading-relaxed text-slate-600">Since 2016, Mushkan Residential Gyan Jyoti Public School has been helping children grow in knowledge and character. We teach from Nursery to Class 8 in both English and Hindi medium, with special attention to every child, including those who need extra support. Separate hostels for boys and girls provide a safe, disciplined residential environment for students.</p></div>
+    <div className="relative mx-auto w-full max-w-md"><div className="overflow-hidden rounded-t-[10rem] rounded-b-3xl border-4 border-amber-300/60 shadow-2xl"><img src="/images/class-writing.jpg" alt="Students in pink shirts writing at their desks in class" loading="lazy" className="h-[26rem] w-full object-cover" /></div></div>
   </div>
 </section>
 <section id="leadership" className="bg-white">
