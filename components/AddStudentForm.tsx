@@ -9,7 +9,8 @@ export default function AddStudentForm() {
       <div className="grid gap-3 md:grid-cols-4">
         <input name="admission_no" required placeholder="Admission no *" className={input} />
         <input name="student_name" required placeholder="Student name *" className={input} />
-        <input name="class_name" required placeholder="Class * (e.g. 8)" className={input} />
+        <input name="class_name" required placeholder="Class * (e.g. 8 or 8-A)" className={input} />
+        <input name="roll_no" placeholder="Roll no" className={input} />
         <input name="section" placeholder="Section (A)" className={input} />
         <select name="type" className={input} defaultValue="school">
           <option value="school">School only</option>

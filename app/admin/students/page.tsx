@@ -10,7 +10,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
   const supabase = await createClient();
   let query = supabase
     .from("students")
-    .select("id, admission_no, full_name, student_type, classes(class_name, section)", { count: "exact" })
+    .select("id, admission_no, roll_no, full_name, student_type, classes(class_name, section)", { count: "exact" })
     .order("admission_no")
     .range((p - 1) * PAGE, p * PAGE - 1);
   const term = q.replace(/[%,()]/g, "").trim();
@@ -45,7 +45,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="text-xs uppercase text-slate-500">
-                <tr><th className="py-2">Admission no</th><th>Name</th><th>Class</th><th>Type</th></tr>
+                <tr><th className="py-2">Admission no</th><th>Name</th><th>Class</th><th>Roll no</th><th>Type</th></tr>
               </thead>
               <tbody>
                 {(students ?? []).map((s) => {
@@ -55,12 +55,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
                       <td className="py-2 font-medium">{s.admission_no}</td>
                       <td>{s.full_name}</td>
                       <td>{c ? `${c.class_name}-${c.section}` : "—"}</td>
+                      <td>{s.roll_no ?? "—"}</td>
                       <td className="capitalize">{s.student_type}</td>
                     </tr>
                   );
                 })}
                 {!students?.length && (
-                  <tr><td colSpan={4} className="py-6 text-center text-slate-500">No students yet.</td></tr>
+                  <tr><td colSpan={5} className="py-6 text-center text-slate-500">No students yet.</td></tr>
                 )}
               </tbody>
             </table>

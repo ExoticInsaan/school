@@ -4,10 +4,12 @@ import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { admissionToEmail } from "@/lib/loginId";
+import { parseClass } from "@/lib/classes";
 
 export type StudentRow = {
   admission_no: string;
   student_name: string;
+  roll_no?: string;
   class_name: string;
   section?: string;
   type?: string;
@@ -39,8 +41,7 @@ async function importOne(
   const admission_no = String(row.admission_no ?? "").trim();
   const student_name = String(row.student_name ?? "").trim();
   const base = { admission_no, student_name };
-  const class_name = String(row.class_name ?? "").trim();
-  const section = String(row.section ?? "A").trim() || "A";
+  const { class_name, section } = parseClass(row.class_name, row.section);
   const type = String(row.type ?? "school").trim().toLowerCase() || "school";
 
   if (!admission_no || !student_name || !class_name)
@@ -71,6 +72,15 @@ async function importOne(
   const parent_phone = String(row.parent_phone ?? "").trim() || null;
   const sibling = String(row.sibling_of ?? "").trim();
 
+  // Same father name + same phone as an existing parent login = brother/sister, share that login.
+  let matchedParentId: string | null = null;
+  if (!sibling && parent_phone) {
+    const esc = parent_name.replace(/[\\%_]/g, "\\$&");
+    const { data: match } = await db.from("profiles").select("id")
+      .eq("role", "parent").eq("phone", parent_phone).ilike("full_name", esc).limit(1);
+    matchedParentId = match?.[0]?.id ?? null;
+  }
+
   let parentId: string | null = null;
   let newPassword: string | undefined;
   let createdUserId: string | null = null;
@@ -80,6 +90,8 @@ async function importOne(
     if (!sib?.parent_id)
       return { ...base, status: "error", message: `Sibling admission number ${sibling} not found` };
     parentId = sib.parent_id;
+  } else if (matchedParentId) {
+    parentId = matchedParentId;
   } else {
     const email = admissionToEmail(admission_no);
     const password = String(row.password ?? "").trim() || randomPassword();
@@ -99,13 +111,16 @@ async function importOne(
   }
 
   const { error: sErr } = await db.from("students").insert({
-    admission_no, full_name: student_name, class_id: classId, student_type: type, parent_id: parentId,
+    admission_no, full_name: student_name, roll_no: String(row.roll_no ?? "").trim() || null, class_id: classId, student_type: type, parent_id: parentId,
   });
   if (sErr) {
     if (createdUserId) await db.auth.admin.deleteUser(createdUserId);
     return { ...base, status: "error", message: "Could not save student" };
   }
-  return { ...base, status: "created", password: newPassword };
+  return {
+    ...base, status: "created", password: newPassword,
+    message: newPassword ? undefined : "Linked to the existing parent login",
+  };
 }
 
 /** Imports up to ~25 rows per call; the upload page sends batches. */
@@ -146,6 +161,7 @@ export async function addStudent(_prev: FormState, fd: FormData): Promise<FormSt
     const row: StudentRow = {
       admission_no: String(fd.get("admission_no") ?? ""),
       student_name: String(fd.get("student_name") ?? ""),
+      roll_no: String(fd.get("roll_no") ?? ""),
       class_name: String(fd.get("class_name") ?? ""),
       section: String(fd.get("section") ?? "A"),
       type: String(fd.get("type") ?? "school"),

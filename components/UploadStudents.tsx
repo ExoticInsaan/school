@@ -6,6 +6,9 @@ import { applyFeesAfterImport, importStudents, type ImportResult, type StudentRo
 
 const norm = (h: unknown) => String(h ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const MAP: Record<string, keyof StudentRow> = {
+  rollno: "roll_no", rollnumber: "roll_no", roll: "roll_no",
+  fathersname: "parent_name", guardianname: "parent_name",
+  phoneno: "parent_phone", mobileno: "parent_phone", phonenumber: "parent_phone",
   admissionno: "admission_no", admissionnumber: "admission_no", admission: "admission_no",
   studentname: "student_name", name: "student_name",
   class: "class_name", classname: "class_name",
@@ -37,12 +40,13 @@ export default function UploadStudents() {
         return;
       }
       const parsed = body
-        .filter((r) => r.some((c) => c !== null && String(c).trim() !== ""))
         .map((r) => {
           const o: Record<string, string> = {};
           cols.forEach((k, i) => { if (k) o[k] = r[i] == null ? "" : String(r[i]).trim(); });
           return o as unknown as StudentRow;
-        });
+        })
+        // ignore empty rows (the sheet may be pre-numbered with S.No. only)
+        .filter((o) => Object.values(o).some((v) => String(v).trim() !== ""));
       setRows(parsed);
     } catch {
       setError("Could not read this file. Please upload an .xlsx Excel file.");
@@ -59,6 +63,18 @@ export default function UploadStudents() {
     setBusy(false);
   }
 
+  async function downloadTemplate() {
+    const { default: writeXlsxFile } = await import("write-excel-file/browser");
+    const head = ["S.No.", "Student Name", "Class", "Roll No.", "Admission No.", "Father’s Name", "Phone No.", "Type"]
+      .map((value) => ({ value, fontWeight: "bold" as const }));
+    const body = Array.from({ length: 20 }, (_, i) => [
+      { value: String(i + 1).padStart(2, "0") }, null, null, null, null, null, null, null,
+    ]);
+    await writeXlsxFile([head, ...body], {
+      columns: [{ width: 7 }, { width: 28 }, { width: 10 }, { width: 10 }, { width: 16 }, { width: 28 }, { width: 16 }, { width: 10 }],
+    }).toFile("student-details.xlsx");
+  }
+
   function download(name: string, text: string) {
     const url = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
     const a = document.createElement("a");
@@ -73,17 +89,16 @@ export default function UploadStudents() {
   return (
     <div className="space-y-5">
       <div className="rounded-2xl bg-white p-5 shadow ring-1 ring-indigo-100 text-sm text-slate-700">
-        <p className="font-semibold text-indigo-900">Excel columns</p>
+        <p className="font-semibold text-indigo-900">Student details sheet</p>
         <p className="mt-1">
-          <b>Admission No</b>, <b>Student Name</b>, <b>Class</b> are required. Optional: Section, Type (school / hostel / both),
-          Parent Name, Parent Phone, Password (blank = auto), Sibling Of (admission no of the first child, to share one parent login).
+          Columns: <b>S.No.</b>, <b>Student Name</b>, <b>Class</b>, <b>Roll No.</b>, <b>Admission No.</b>, <b>Father’s Name</b>, <b>Phone No.</b>.
+          Write the class as <b>8</b>, <b>8-A</b> or <b>Nursery</b>. Optional extra column <b>Type</b> (school / hostel / both; blank = school).
         </p>
-        <button type="button" className="mt-3 font-semibold text-indigo-900 underline"
-          onClick={() => download("students-template.csv", csv([
-            ["Admission No", "Student Name", "Class", "Section", "Type", "Parent Name", "Parent Phone", "Password", "Sibling Of"],
-            ["2024/0318", "Aarav Sharma", "8", "A", "both", "Rakesh Sharma", "9876543210", "", ""],
-          ]))}>
-          Download sample sheet (open in Excel, save as .xlsx)
+        <p className="mt-2">
+          Brothers and sisters with the same Father’s Name and Phone No. automatically share one parent login.
+        </p>
+        <button type="button" onClick={downloadTemplate} className="mt-3 font-semibold text-indigo-900 underline">
+          Download the blank Excel sheet
         </button>
       </div>
 

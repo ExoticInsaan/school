@@ -12,13 +12,13 @@ export default async function Page() {
     return count ?? 0;
   };
   const [students, teachers, parents, enquiries] = await Promise.all([
-    count("students"), count("profiles", ["role", "teacher"]), count("profiles", ["role", "parent"]), count("enquiries"),
+    count("students"), count("profiles", ["role", "teacher"]), count("profiles", ["role", "parent"]), count("enquiries", ["status", "new"]),
   ]);
   const cards = [
     { label: "Students", value: students, href: "/admin/students" },
     { label: "Parents", value: parents, href: "/admin/accounts" },
     { label: "Teachers", value: teachers, href: "/admin/accounts" },
-    { label: "Admission enquiries", value: enquiries, href: "/admin" },
+    { label: "New admission enquiries", value: enquiries, href: "/admin/enquiries?status=new" },
   ];
   return (
     <section className="bg-indigo-50">

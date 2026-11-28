@@ -3,6 +3,7 @@ import { requireRole } from "@/lib/auth";
 
 const links = [
   { href: "/admin", label: "Dashboard" },
+  { href: "/admin/enquiries", label: "Enquiries" },
   { href: "/admin/students", label: "Students" },
   { href: "/admin/fees", label: "Fees" },
   { href: "/admin/attendance", label: "Attendance" },
