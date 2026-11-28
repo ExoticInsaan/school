@@ -9,7 +9,7 @@ export default function Page() {
 <section id="about" className="bg-indigo-50">
   <div className="reveal mx-auto max-w-4xl px-4 py-16 text-center">
     <h2 className="text-3xl font-bold text-indigo-900">About Our School</h2>
-    <p className="mt-4 text-slate-600">Since 2016, Mushkan Residential Gyan Jyoti Public School has been helping children grow in knowledge and character. We teach from Nursery to Class 8 in both English and Hindi medium, with special attention to every child, including those who need extra support.</p>
+    <p className="mt-4 text-slate-600">Since 2016, Mushkan Residential Gyan Jyoti Public School has been helping children grow in knowledge and character. We teach from Nursery to Class 8 in both English and Hindi medium, with special attention to every child, including those who need extra support. Separate hostels for boys and girls provide a safe, disciplined residential environment for students.</p>
   </div>
 </section>
 <section id="leadership" className="bg-white">

@@ -12,17 +12,19 @@ export default function Page() {
     <h2 className="text-center text-3xl font-bold text-indigo-900">Admission Enquiry</h2>
     <p className="mt-2 text-center text-slate-600">Admission is going on · Registration is free</p>
     <div className="mt-8 space-y-4 rounded-2xl bg-white p-6 shadow-lg">
-      <input type="text" placeholder="Parent / Guardian name" className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900" />
-      <input type="tel" placeholder="Phone number" className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900" />
-      <select className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900"><option>Class applying for</option><option>Nursery</option><option>LKG / UKG</option><option>Class 1 – 4</option><option>Class 5 – 8</option></select>
+      <input type="text" name="student_name" placeholder="Student name" className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900" />
+      <input type="text" name="parent_name" placeholder="Parent / Guardian name" className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900" />
+      <input type="tel" name="phone" placeholder="Phone number" className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900" />
+      <select name="class" className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900"><option>Class applying for</option><option>Nursery</option><option>LKG / UKG</option><option>Class 1 – 4</option><option>Class 5 – 8</option></select>
       <div className="flex rounded-full bg-indigo-100 p-1 text-sm font-semibold">
-        <label className="flex-1"><input type="radio" name="medium" className="peer sr-only" defaultChecked /><span className="block cursor-pointer rounded-full py-2 text-center text-indigo-900 transition peer-checked:bg-indigo-900 peer-checked:text-indigo-900">English Medium</span></label>
-        <label className="flex-1"><input type="radio" name="medium" className="peer sr-only" /><span className="block cursor-pointer rounded-full py-2 text-center text-indigo-900 transition peer-checked:bg-indigo-900 peer-checked:text-indigo-900">हिंदी माध्यम</span></label>
+        <label className="flex-1"><input type="radio" name="medium" value="english" className="peer sr-only" defaultChecked /><span className="block cursor-pointer rounded-full py-2 text-center text-indigo-900 transition peer-checked:bg-indigo-900 peer-checked:text-white">English Medium</span></label>
+        <label className="flex-1"><input type="radio" name="medium" value="hindi" className="peer sr-only" /><span className="block cursor-pointer rounded-full py-2 text-center text-indigo-900 transition peer-checked:bg-indigo-900 peer-checked:text-white">हिंदी माध्यम</span></label>
       </div>
-      <label className="flex cursor-pointer items-center justify-between rounded-lg border border-slate-300 px-4 py-3 text-slate-700"><span>I need the school bus (transport)</span><input type="checkbox" className="peer sr-only" /><span className="relative h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-amber-400 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5"></span></label>
-      <textarea rows={3} placeholder="Message (optional)" className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900"></textarea>
+      <label className="flex cursor-pointer items-center justify-between rounded-lg border border-slate-300 px-4 py-3 text-slate-700"><span>I need the school bus (transport)</span><input type="checkbox" name="transport" className="peer sr-only" /><span className="relative h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-amber-400 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5"></span></label>
+      <label className="flex cursor-pointer items-center justify-between rounded-lg border border-slate-300 px-4 py-3 text-slate-700"><span>I need hostel facility (boys / girls)</span><input type="checkbox" name="hostel" className="peer sr-only" /><span className="relative h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-amber-400 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5"></span></label>
+      <textarea name="message" rows={3} placeholder="Message (optional)" className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900"></textarea>
       <button type="button" className="w-full btn-gold rounded-lg py-3 font-semibold text-indigo-950">Send Enquiry</button>
-      <p className="text-center text-xs text-slate-500">Form saving will be connected to the database in a later step.</p>
+      <p className="text-center text-sm text-slate-600">Prefer to talk? Call <a href="tel:+919939728547" className="font-semibold text-indigo-800 hover:text-amber-600">9939728547</a> or <a href="tel:+916205830359" className="font-semibold text-indigo-800 hover:text-amber-600">6205830359</a></p>
     </div>
   </div>
 </section>
