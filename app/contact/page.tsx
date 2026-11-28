@@ -15,7 +15,6 @@ export default function Page() {
         <a href="tel:+919939728547" className="rounded-full bg-indigo-900 px-5 py-3 text-center font-semibold text-white hover:bg-indigo-800">📞 Call 9939728547</a>
         <a href="tel:+916205830359" className="rounded-full bg-indigo-900 px-5 py-3 text-center font-semibold text-white hover:bg-indigo-800">📞 Call 6205830359</a>
         <a href="https://wa.me/919939728547?text=Hello%2C%20I%20want%20to%20know%20about%20admission" className="rounded-full bg-green-600 px-5 py-3 text-center font-semibold text-white hover:bg-green-700">💬 Chat on WhatsApp</a>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Mushkan+Residential+Gyan+Jyoti+Public+School+Baheliya+Bigha+Tekari+Gaya+Bihar" className="rounded-full border border-indigo-700 px-5 py-3 text-center font-semibold text-indigo-800 hover:bg-indigo-100">🗺️ Open in Google Maps</a>
       </div>
     </div>
   </div>
