@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { FEATURES } from "@/lib/features";
 
 export default async function Page() {
   const { profile } = await requireRole("admin");
@@ -12,12 +13,15 @@ export default async function Page() {
     return count ?? 0;
   };
   const [students, teachers, parents, enquiries] = await Promise.all([
-    count("students"), count("profiles", ["role", "teacher"]), count("profiles", ["role", "parent"]), count("enquiries", ["status", "new"]),
+    count("students"),
+    FEATURES.teachers ? count("profiles", ["role", "teacher"]) : 0,
+    FEATURES.parentPortal ? count("profiles", ["role", "parent"]) : 0,
+    count("enquiries", ["status", "new"]),
   ]);
   const cards = [
     { label: "Students", value: students, href: "/admin/students" },
-    { label: "Parents", value: parents, href: "/admin/accounts" },
-    { label: "Teachers", value: teachers, href: "/admin/accounts" },
+    ...(FEATURES.parentPortal ? [{ label: "Parents", value: parents, href: "/admin/accounts" }] : []),
+    ...(FEATURES.teachers ? [{ label: "Teachers", value: teachers, href: "/admin/accounts" }] : []),
     { label: "New admission enquiries", value: enquiries, href: "/admin/enquiries?status=new" },
   ];
   return (

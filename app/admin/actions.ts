@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { authAdmin } from "@/lib/authAdmin";
 import { admissionToEmail } from "@/lib/loginId";
 import { parseClass } from "@/lib/classes";
+import { FEATURES } from "@/lib/features";
 
 export type StudentRow = {
   admission_no: string;
@@ -149,6 +150,7 @@ export async function importStudents(rows: StudentRow[]): Promise<ImportResult[]
 /** Called once after a spreadsheet import so new students get their fees. */
 export async function applyFeesAfterImport() {
   await requireRole("admin");
+  if (!FEATURES.fees) return;
   await (await createClient()).rpc("apply_fee_structure", {});
   revalidatePath("/admin/fees");
 }
@@ -173,13 +175,15 @@ export async function addStudent(_prev: FormState, fd: FormData): Promise<FormSt
     };
     return [await importOne(db, row, new Map())];
   })();
-  if (r.status === "created") await db.rpc("apply_fee_structure", {});
+  if (r.status === "created" && FEATURES.fees) await db.rpc("apply_fee_structure", {});
   revalidatePath("/admin/students");
   if (r.status === "created")
     return {
       ok: true,
-      password: r.password,
-      message: r.password
+      password: FEATURES.parentPortal ? r.password : undefined,
+      message: !FEATURES.parentPortal
+        ? "Student added."
+        : r.password
         ? `Student added. Parent login: admission number ${r.admission_no}, password below.`
         : "Student added and linked to the existing parent login.",
     };
@@ -188,6 +192,7 @@ export async function addStudent(_prev: FormState, fd: FormData): Promise<FormSt
 
 export async function createTeacher(_prev: FormState, fd: FormData): Promise<FormState> {
   await requireRole("admin");
+  if (!FEATURES.teachers) return { ok: false, message: "Teacher logins are switched off." };
   const db = await createClient();
   const full_name = String(fd.get("full_name") ?? "").trim();
   const email = String(fd.get("email") ?? "").trim().toLowerCase();
@@ -213,6 +218,7 @@ export async function createTeacher(_prev: FormState, fd: FormData): Promise<For
 
 export async function resetPassword(_prev: FormState, fd: FormData): Promise<FormState> {
   await requireRole("admin");
+  if (!FEATURES.teachers && !FEATURES.parentPortal) return { ok: false, message: "Logins are switched off." };
   const db = await createClient();
   const userId = String(fd.get("user_id") ?? "");
   const password = String(fd.get("password") ?? "").trim() || randomPassword();

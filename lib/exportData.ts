@@ -1,5 +1,6 @@
 import "server-only";
 import type { createClient } from "@/lib/supabase/server";
+import { FEATURES } from "@/lib/features";
 
 type Db = Awaited<ReturnType<typeof createClient>>;
 
@@ -257,14 +258,17 @@ const rangeLabel = (r: ExportRange) => (r.from || r.to ? `${r.from ?? "start"} t
 export async function buildExport(db: Db, kind: string, r: ExportRange, today: string): Promise<ExportFile> {
   switch (kind) {
     case "students": return { name: `students-${today}`, sheets: [await studentsSheet(db)] };
-    case "fees": return { name: `fees-${today}`, sheets: [await feesSheet(db, r)] };
-    case "payments": return { name: `payments-${today}`, sheets: [await paymentsSheet(db, r)] };
+    case "fees": if (!FEATURES.fees) throw new ExportError("Unknown export."); return { name: `fees-${today}`, sheets: [await feesSheet(db, r)] };
+    case "payments": if (!FEATURES.fees) throw new ExportError("Unknown export."); return { name: `payments-${today}`, sheets: [await paymentsSheet(db, r)] };
     case "enquiries": return { name: `enquiries-${today}`, sheets: [await enquiriesSheet(db, r)] };
-    case "attendance": return { name: `student-attendance-${today}`, sheets: await studentAttendanceSheets(db, r) };
-    case "teacher-attendance": return { name: `teacher-attendance-${today}`, sheets: [await teacherAttendanceSheet(db, r)] };
+    case "attendance": if (!FEATURES.attendance) throw new ExportError("Unknown export."); return { name: `student-attendance-${today}`, sheets: await studentAttendanceSheets(db, r) };
+    case "teacher-attendance": if (!FEATURES.attendance) throw new ExportError("Unknown export."); return { name: `teacher-attendance-${today}`, sheets: [await teacherAttendanceSheet(db, r)] };
     case "backup": {
       const sheets = await Promise.all([
-        studentsSheet(db), feesSheet(db, r), paymentsSheet(db, r), feeStructureSheet(db), enquiriesSheet(db, r), teacherAttendanceSheet(db, r),
+        studentsSheet(db),
+        ...(FEATURES.fees ? [feesSheet(db, r), paymentsSheet(db, r), feeStructureSheet(db)] : []),
+        enquiriesSheet(db, r),
+        ...(FEATURES.attendance ? [teacherAttendanceSheet(db, r)] : []),
       ]);
       const readme: Sheet = {
         sheet: "Read me",
@@ -272,8 +276,7 @@ export async function buildExport(db: Db, kind: string, r: ExportRange, today: s
         data: [
           [bold("School data backup")],
           [`Created on ${today}.`],
-          [`Fees, payments, enquiries and teacher attendance cover: ${rangeLabel(r)}. Students and fee structure are always complete.`],
-          ["Student attendance is NOT in this file because it is very large. Download it from the Export page, one class (or one month) at a time."],
+          [`Enquiries cover: ${rangeLabel(r)}. The students list is always complete.`],
         ],
       };
       return { name: `school-backup-${today}`, sheets: [readme, ...sheets] };

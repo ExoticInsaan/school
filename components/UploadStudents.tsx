@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { readSheet } from "read-excel-file/browser";
+import { FEATURES } from "@/lib/features";
 import { applyFeesAfterImport, importStudents, type ImportResult, type StudentRow } from "@/app/admin/actions";
 
 const norm = (h: unknown) => String(h ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -94,9 +95,9 @@ export default function UploadStudents() {
           Columns: <b>S.No.</b>, <b>Student Name</b>, <b>Class</b>, <b>Roll No.</b>, <b>Admission No.</b>, <b>Father’s Name</b>, <b>Phone No.</b>.
           Write the class as <b>8</b>, <b>8-A</b> or <b>Nursery</b>. Optional extra column <b>Type</b> (school / hostel / both; blank = school).
         </p>
-        <p className="mt-2">
+        {FEATURES.parentPortal && <p className="mt-2">
           Brothers and sisters with the same Father’s Name and Phone No. automatically share one parent login.
-        </p>
+        </p>}
         <button type="button" onClick={downloadTemplate} className="mt-3 font-semibold text-indigo-900 underline">
           Download the blank Excel sheet
         </button>
@@ -125,7 +126,7 @@ export default function UploadStudents() {
         )}
         {!busy && results.length > 0 && (
           <div className="mt-4 space-y-3">
-            {created.some((r) => r.password) && (
+            {FEATURES.parentPortal && created.some((r) => r.password) && (
               <button className="rounded-lg bg-indigo-900 px-4 py-2 text-sm font-semibold text-white"
                 onClick={() => download("parent-logins.csv", csv([
                   ["Admission No", "Student", "Login (admission number)", "Password"],

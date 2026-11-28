@@ -2,6 +2,7 @@
 
 import { ActionForm, input } from "@/components/ActionForm";
 import { addStudent } from "@/app/admin/actions";
+import { FEATURES } from "@/lib/features";
 
 export default function AddStudentForm() {
   return (
@@ -19,9 +20,9 @@ export default function AddStudentForm() {
         </select>
         <input name="parent_name" placeholder="Parent name" className={input} />
         <input name="parent_phone" placeholder="Parent phone" className={input} />
-        <input name="password" placeholder="Password (blank = auto)" className={input} />
+        {FEATURES.parentPortal && <input name="password" placeholder="Password (blank = auto)" className={input} />}
       </div>
-      <input name="sibling_of" placeholder="Second child? Enter the first child's admission no (reuses the same parent login)" className={input} />
+      {FEATURES.parentPortal && <input name="sibling_of" placeholder="Second child? Enter the first child's admission no (reuses the same parent login)" className={input} />}
     </ActionForm>
   );
 }

@@ -1,9 +1,24 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { FEATURES } from "@/lib/features";
 
 const PROTECTED = ["/portal", "/admin", "/teacher", "/parent", "/receipt"];
 
+// Pages of switched-off features answer with a normal 404.
+const HIDDEN: string[] = [
+  ...(FEATURES.fees ? [] : ["/admin/fees", "/receipt"]),
+  ...(FEATURES.attendance ? [] : ["/admin/attendance"]),
+  ...(FEATURES.teachers || FEATURES.parentPortal ? [] : ["/admin/accounts"]),
+  ...(FEATURES.teachers ? [] : ["/teacher"]),
+  ...(FEATURES.parentPortal ? [] : ["/parent"]),
+];
+
 export async function middleware(request: NextRequest) {
+  const hiddenPath = request.nextUrl.pathname;
+  if (HIDDEN.some((p) => hiddenPath === p || hiddenPath.startsWith(p + "/"))) {
+    return NextResponse.rewrite(new URL("/page-not-found", request.url), { status: 404 });
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(

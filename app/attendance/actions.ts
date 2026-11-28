@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { getSessionProfile } from "@/lib/auth";
+import { FEATURES } from "@/lib/features";
 import { createClient } from "@/lib/supabase/server";
 import { todayIST } from "@/lib/format";
 import type { FormState } from "@/app/admin/actions";
@@ -18,6 +19,7 @@ function collect(fd: FormData, prefix: string) {
 
 /** Teachers (their own classes) and the admin can mark student attendance. The database rules enforce the class check. */
 export async function markStudents(_prev: FormState, fd: FormData): Promise<FormState> {
+  if (!FEATURES.attendance) throw new Error("Attendance is switched off.");
   const session = await getSessionProfile();
   if (!session || !["teacher", "admin"].includes(session.profile.role)) return { ok: false, message: "Not allowed" };
   const supabase = await createClient();
@@ -44,6 +46,7 @@ export async function markStudents(_prev: FormState, fd: FormData): Promise<Form
 
 /** Only the admin marks teacher attendance. */
 export async function markTeachers(_prev: FormState, fd: FormData): Promise<FormState> {
+  if (!FEATURES.attendance) throw new Error("Attendance is switched off.");
   const session = await getSessionProfile();
   if (!session || session.profile.role !== "admin") return { ok: false, message: "Not allowed" };
   const supabase = await createClient();

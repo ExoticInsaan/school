@@ -3,11 +3,12 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { admissionToEmail } from "@/lib/loginId";
+import { FEATURES } from "@/lib/features";
 
 type Tab = "parent" | "teacher" | "admin";
 
 export default function LoginForm() {
-  const [tab, setTab] = useState<Tab>("parent");
+  const [tab, setTab] = useState<Tab>(FEATURES.parentPortal ? "parent" : FEATURES.teachers ? "teacher" : "admin");
   const [id, setId] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -29,15 +30,15 @@ export default function LoginForm() {
     window.location.href = "/portal";
   }
 
-  const tabs: { key: Tab; label: string }[] = [
-    { key: "parent", label: "Parent" },
-    { key: "teacher", label: "Teacher" },
-    { key: "admin", label: "Admin" },
-  ];
+  const tabs = ([
+    { key: "parent", label: "Parent", on: FEATURES.parentPortal },
+    { key: "teacher", label: "Teacher", on: FEATURES.teachers },
+    { key: "admin", label: "Admin", on: true },
+  ] as { key: Tab; label: string; on: boolean }[]).filter((t) => t.on);
 
   return (
     <div className="rounded-2xl bg-white p-6 shadow-lg ring-1 ring-indigo-100">
-      <div className="flex rounded-full bg-indigo-100 p-1 text-sm font-semibold">
+      {tabs.length > 1 && <div className="flex rounded-full bg-indigo-100 p-1 text-sm font-semibold">
         {tabs.map((t) => (
           <button
             key={t.key}
@@ -50,8 +51,8 @@ export default function LoginForm() {
             {t.label}
           </button>
         ))}
-      </div>
-      <form onSubmit={signIn} className="mt-5 space-y-4">
+      </div>}
+      <form onSubmit={signIn} className={tabs.length > 1 ? "mt-5 space-y-4" : "space-y-4"}>
         <input
           type="text"
           required
@@ -79,9 +80,9 @@ export default function LoginForm() {
           {busy ? "Signing in…" : "Sign in"}
         </button>
       </form>
-      <p className="mt-4 text-center text-xs text-slate-500">
+      {FEATURES.parentPortal && <p className="mt-4 text-center text-xs text-slate-500">
         Parents: use your child’s admission number as your username. Forgot your password? Please contact the school office on <a href="tel:+919939728547" className="font-semibold text-indigo-800">9939728547</a>.
-      </p>
+      </p>}
     </div>
   );
 }

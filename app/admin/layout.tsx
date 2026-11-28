@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { requireRole } from "@/lib/auth";
+import { FEATURES } from "@/lib/features";
 
 const links = [
-  { href: "/admin", label: "Dashboard" },
-  { href: "/admin/enquiries", label: "Enquiries" },
-  { href: "/admin/students", label: "Students" },
-  { href: "/admin/fees", label: "Fees" },
-  { href: "/admin/attendance", label: "Attendance" },
-  { href: "/admin/accounts", label: "Teachers & Logins" },
-  { href: "/admin/export", label: "Export" },
-];
+  { href: "/admin", label: "Dashboard", on: true },
+  { href: "/admin/enquiries", label: "Enquiries", on: true },
+  { href: "/admin/students", label: "Students", on: true },
+  { href: "/admin/fees", label: "Fees", on: FEATURES.fees },
+  { href: "/admin/attendance", label: "Attendance", on: FEATURES.attendance },
+  { href: "/admin/accounts", label: "Teachers & Logins", on: FEATURES.teachers || FEATURES.parentPortal },
+  { href: "/admin/export", label: "Export", on: true },
+].filter((l) => l.on);
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   await requireRole("admin");

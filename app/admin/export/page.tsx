@@ -1,15 +1,16 @@
 import { createClient } from "@/lib/supabase/server";
 import { todayIST } from "@/lib/format";
+import { FEATURES } from "@/lib/features";
 
-type Item = { kind: string; title: string; text: string; usesDates: boolean; usesClass?: boolean };
+type Item = { kind: string; title: string; text: string; usesDates: boolean; usesClass?: boolean; on: boolean };
 const ITEMS: Item[] = [
-  { kind: "students", title: "Students & parents", text: "Every student with class, roll number, father’s name and phone. Always the full list.", usesDates: false },
-  { kind: "fees", title: "Fees", text: "Each fee per student: amount, paid, balance and status. Filtered by due date.", usesDates: true },
-  { kind: "payments", title: "Payments", text: "Every payment received, with receipt number and mode. Reversed payments are marked. Filtered by payment date.", usesDates: true },
-  { kind: "attendance", title: "Student attendance", text: "Day-by-day attendance plus a summary per student. Very large, so choose a class or a short period.", usesDates: true, usesClass: true },
-  { kind: "teacher-attendance", title: "Teacher attendance", text: "Day-by-day attendance of teachers.", usesDates: true },
-  { kind: "enquiries", title: "Admission enquiries", text: "All details from the online admission form, with status and notes.", usesDates: true },
-];
+  { kind: "students", title: "Students & parents", text: "Every student with class, roll number, father’s name and phone. Always the full list.", usesDates: false, on: true },
+  { kind: "fees", title: "Fees", text: "Each fee per student: amount, paid, balance and status. Filtered by due date.", usesDates: true, on: FEATURES.fees },
+  { kind: "payments", title: "Payments", text: "Every payment received, with receipt number and mode. Reversed payments are marked. Filtered by payment date.", usesDates: true, on: FEATURES.fees },
+  { kind: "attendance", title: "Student attendance", text: "Day-by-day attendance plus a summary per student. Very large, so choose a class or a short period.", usesDates: true, usesClass: true, on: FEATURES.attendance },
+  { kind: "teacher-attendance", title: "Teacher attendance", text: "Day-by-day attendance of teachers.", usesDates: true, on: FEATURES.attendance },
+  { kind: "enquiries", title: "Admission enquiries", text: "All details from the online admission form, with status and notes.", usesDates: true, on: true },
+].filter((i) => i.on);
 
 // Indian school year runs April to March.
 function academicYear(today: string) {
@@ -48,12 +49,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
             <div className="flex flex-wrap items-end gap-4">
               <label className="text-sm text-slate-600">From<br /><input type="date" name="from" defaultValue={ay.from} className={input} /></label>
               <label className="text-sm text-slate-600">To<br /><input type="date" name="to" defaultValue={ay.to} className={input} /></label>
-              <label className="text-sm text-slate-600">Class (attendance only)<br />
+              {FEATURES.attendance && <label className="text-sm text-slate-600">Class (attendance only)<br />
                 <select name="class" className={input} defaultValue="">
                   <option value="">All classes</option>
                   {(classes ?? []).map((c) => <option key={c.id} value={c.id}>{c.class_name}-{c.section}</option>)}
                 </select>
-              </label>
+              </label>}
             </div>
           </div>
 
@@ -75,7 +76,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
           <div className="rounded-2xl bg-amber-50 p-5 shadow ring-1 ring-amber-200">
             <h2 className="font-semibold text-indigo-900">Full backup (one file)</h2>
             <p className="mt-1 text-sm text-slate-700">
-              Students, fees, payments, fee structure, enquiries and teacher attendance in one workbook, one sheet each. Student attendance is left out because it is very large; download it above.
+              Students and admission enquiries in one workbook, one sheet each.
             </p>
             <button name="kind" value="backup" className={btn + " mt-3"}>Download full backup</button>
           </div>

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth";
+import { FEATURES } from "@/lib/features";
 import { createClient } from "@/lib/supabase/server";
 import type { FormState } from "@/app/admin/actions";
 
@@ -9,6 +10,7 @@ const num = (v: FormDataEntryValue | null) => Number(String(v ?? "").replace(/,/
 
 export async function addStructure(_prev: FormState, fd: FormData): Promise<FormState> {
   await requireRole("admin");
+  if (!FEATURES.fees) throw new Error("Fees are switched off.");
   const supabase = await createClient();
   const fee_head = String(fd.get("fee_head") ?? "").trim();
   const amount = num(fd.get("amount"));
@@ -30,6 +32,7 @@ export async function addStructure(_prev: FormState, fd: FormData): Promise<Form
 
 export async function applyAllFees(_prev: FormState): Promise<FormState> {
   await requireRole("admin");
+  if (!FEATURES.fees) throw new Error("Fees are switched off.");
   const supabase = await createClient();
   const { data: n, error } = await supabase.rpc("apply_fee_structure", {});
   if (error) return { ok: false, message: "Could not apply fees" };
@@ -39,6 +42,7 @@ export async function applyAllFees(_prev: FormState): Promise<FormState> {
 
 export async function removeStructure(fd: FormData) {
   await requireRole("admin");
+  if (!FEATURES.fees) throw new Error("Fees are switched off.");
   const supabase = await createClient();
   await supabase.from("fee_structure").delete().eq("id", Number(fd.get("id")));
   revalidatePath("/admin/fees/structure");
@@ -46,6 +50,7 @@ export async function removeStructure(fd: FormData) {
 
 export async function addFeeItem(_prev: FormState, fd: FormData): Promise<FormState> {
   await requireRole("admin");
+  if (!FEATURES.fees) throw new Error("Fees are switched off.");
   const supabase = await createClient();
   const student_id = Number(fd.get("student_id"));
   const fee_head = String(fd.get("fee_head") ?? "").trim();
@@ -60,6 +65,7 @@ export async function addFeeItem(_prev: FormState, fd: FormData): Promise<FormSt
 
 export async function recordPayment(_prev: FormState, fd: FormData): Promise<FormState> {
   await requireRole("admin");
+  if (!FEATURES.fees) throw new Error("Fees are switched off.");
   const supabase = await createClient();
   const student_id = Number(fd.get("student_id"));
   const fee_item_id = Number(fd.get("fee_item_id"));
@@ -87,6 +93,7 @@ export async function recordPayment(_prev: FormState, fd: FormData): Promise<For
 
 export async function reversePayment(_prev: FormState, fd: FormData): Promise<FormState> {
   await requireRole("admin");
+  if (!FEATURES.fees) throw new Error("Fees are switched off.");
   const supabase = await createClient();
   const id = Number(fd.get("payment_id"));
   const student_id = Number(fd.get("student_id"));
