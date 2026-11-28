@@ -1,5 +1,6 @@
 import Link from "next/link";
 import EnquiryStatusForm from "@/components/EnquiryStatusForm";
+import DeleteEnquiryButton from "@/components/DeleteEnquiryButton";
 import { createClient } from "@/lib/supabase/server";
 
 const PAGE = 30;
@@ -82,8 +83,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
                 </dl>
               </details>
 
-              <div className="mt-4 border-t border-slate-100 pt-3">
-                <EnquiryStatusForm id={e.id} status={e.status} note={e.admin_note ?? ""} />
+              <div className="mt-4 flex flex-wrap items-start justify-between gap-3 border-t border-slate-100 pt-3">
+                <div className="min-w-0 flex-1"><EnquiryStatusForm id={e.id} status={e.status} note={e.admin_note ?? ""} /></div>
+                <DeleteEnquiryButton id={e.id} name={e.name} />
               </div>
             </div>
           ))}

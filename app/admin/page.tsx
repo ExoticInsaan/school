@@ -13,7 +13,7 @@ export default async function Page() {
     return count ?? 0;
   };
   const [students, teachers, parents, enquiries] = await Promise.all([
-    count("students"),
+    count("students", ["active", "true"]),
     FEATURES.teachers ? count("profiles", ["role", "teacher"]) : 0,
     FEATURES.parentPortal ? count("profiles", ["role", "parent"]) : 0,
     count("enquiries", ["status", "new"]),

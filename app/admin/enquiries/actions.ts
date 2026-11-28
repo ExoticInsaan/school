@@ -17,3 +17,14 @@ export async function updateEnquiry(_prev: FormState, fd: FormData): Promise<For
   revalidatePath("/admin");
   return { ok: true, message: "Saved." };
 }
+
+/** Permanently deletes an enquiry (for spam or duplicates). */
+export async function deleteEnquiry(_prev: FormState, fd: FormData): Promise<FormState> {
+  await requireRole("admin");
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("enquiries").delete().eq("id", Number(fd.get("id"))).select("id");
+  if (error || !data?.length) return { ok: false, message: "Could not delete. Please try again." };
+  revalidatePath("/admin/enquiries");
+  revalidatePath("/admin");
+  return { ok: true, message: "Deleted." };
+}
