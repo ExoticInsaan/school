@@ -10,6 +10,7 @@ const links = [
   { href: "/admin/attendance", label: "Attendance", on: FEATURES.attendance },
   { href: "/admin/accounts", label: "Teachers & Logins", on: FEATURES.teachers || FEATURES.parentPortal },
   { href: "/admin/export", label: "Export", on: true },
+  { href: "/admin/admins", label: "Admins", on: true },
 ].filter((l) => l.on);
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

@@ -3,6 +3,8 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 // Creates / removes / resets logins for the school app.
 // Only a signed-in ADMIN may call it. The secret key stays inside Supabase and never reaches the website.
 // Deployed to the "school-hostel" Supabase project as the function "admin-users" (verify_jwt = true).
+// Admins can add other admins, reset another admin's password and remove an admin.
+// Safety rules: nobody can remove their own login, and the last remaining admin can never be removed.
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -38,7 +40,8 @@ Deno.serve(async (req) => {
   const admin = createClient(url, service, { auth: { persistSession: false, autoRefreshToken: false } });
   const op = String(body.op ?? "");
 
-  // Never touch another admin's login from here.
+  const callerId = userData.user.id;
+
   async function targetIsAdmin(id: string) {
     const { data } = await admin.from("profiles").select("role").eq("id", id).maybeSingle();
     return data?.role === "admin";
@@ -57,7 +60,11 @@ Deno.serve(async (req) => {
   if (op === "deleteUser") {
     const id = String(body.id ?? "");
     if (!id) return json({ error: "Missing id" }, 400);
-    if (await targetIsAdmin(id)) return json({ error: "Not allowed" }, 403);
+    if (await targetIsAdmin(id)) {
+      if (id === callerId) return json({ error: "You cannot remove your own login" }, 400);
+      const { count } = await admin.from("profiles").select("id", { count: "exact", head: true }).eq("role", "admin");
+      if ((count ?? 0) <= 1) return json({ error: "The last admin cannot be removed" }, 400);
+    }
     const { error } = await admin.auth.admin.deleteUser(id);
     if (error) return json({ error: error.message }, 400);
     return json({ ok: true });
@@ -68,7 +75,6 @@ Deno.serve(async (req) => {
     const password = String(body.password ?? "");
     if (!id) return json({ error: "Missing id" }, 400);
     if (password.length < 6 || password.length > 72) return json({ error: "Password must be 6 to 72 characters" }, 400);
-    if (await targetIsAdmin(id)) return json({ error: "Not allowed" }, 403);
     const { error } = await admin.auth.admin.updateUserById(id, { password });
     if (error) return json({ error: error.message }, 400);
     return json({ ok: true });

@@ -238,3 +238,63 @@ export async function resetPassword(_prev: FormState, fd: FormData): Promise<For
   if (r.error) return { ok: false, message: r.error };
   return { ok: true, password, message: "New password:" };
 }
+
+// ---------------------------------------------------------------- admins
+
+const MIN_ADMIN_PASSWORD = 8;
+
+/** Adds another admin. Only a signed-in admin can reach this. */
+export async function createAdmin(_prev: FormState, fd: FormData): Promise<FormState> {
+  await requireRole("admin");
+  const db = await createClient();
+  const full_name = String(fd.get("full_name") ?? "").trim();
+  const email = String(fd.get("email") ?? "").trim().toLowerCase();
+  const typed = String(fd.get("password") ?? "").trim();
+  if (!full_name || !email) return { ok: false, message: "Name and email are required" };
+  if (!email.includes("@")) return { ok: false, message: "Please enter a valid email" };
+  if (typed && typed.length < MIN_ADMIN_PASSWORD)
+    return { ok: false, message: `Password must be at least ${MIN_ADMIN_PASSWORD} characters` };
+  const password = typed || randomPassword(10);
+
+  const created = await authAdmin.createUser(email, password);
+  if (!created.id) return { ok: false, message: created.error ?? "Could not create login" };
+  const { error: pErr } = await db.from("profiles").insert({
+    id: created.id, role: "admin", full_name, login_email: email,
+  });
+  if (pErr) {
+    await authAdmin.deleteUser(created.id);
+    return { ok: false, message: "Could not save the admin" };
+  }
+  revalidatePath("/admin/admins");
+  return { ok: true, password, message: `Admin added. Login email: ${email}. Password (share it privately):` };
+}
+
+/** Sets a new password for an admin (yourself or another admin). */
+export async function resetAdminPassword(_prev: FormState, fd: FormData): Promise<FormState> {
+  await requireRole("admin");
+  const db = await createClient();
+  const userId = String(fd.get("user_id") ?? "");
+  const typed = String(fd.get("password") ?? "").trim();
+  if (typed && typed.length < MIN_ADMIN_PASSWORD)
+    return { ok: false, message: `Password must be at least ${MIN_ADMIN_PASSWORD} characters` };
+  const { data: target } = await db.from("profiles").select("role").eq("id", userId).maybeSingle();
+  if (target?.role !== "admin") return { ok: false, message: "Admin not found" };
+  const password = typed || randomPassword(10);
+  const r = await authAdmin.setPassword(userId, password);
+  if (r.error) return { ok: false, message: r.error };
+  return { ok: true, password, message: "New password:" };
+}
+
+/** Removes another admin. You cannot remove yourself, and the last admin can never be removed. */
+export async function removeAdmin(_prev: FormState, fd: FormData): Promise<FormState> {
+  const { user } = await requireRole("admin");
+  const db = await createClient();
+  const userId = String(fd.get("user_id") ?? "");
+  if (userId === user.id) return { ok: false, message: "You cannot remove your own login" };
+  const { data: target } = await db.from("profiles").select("role").eq("id", userId).maybeSingle();
+  if (target?.role !== "admin") return { ok: false, message: "Admin not found" };
+  const r = await authAdmin.deleteUser(userId);
+  if (r.error) return { ok: false, message: r.error };
+  revalidatePath("/admin/admins");
+  return { ok: true, message: "Admin removed." };
+}
