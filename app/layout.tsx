@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title: "Gyan Jyoti Public School | Mushkan Residential",
@@ -15,7 +17,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" />
       </head>
       <body className="bg-white font-sans text-slate-900 antialiased">
-        {children}
+        <SiteHeader />
+        <main>{children}</main>
+        <SiteFooter />
         <Script src="/site.js" strategy="afterInteractive" />
       </body>
     </html>
