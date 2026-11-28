@@ -5,9 +5,9 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Gyan Jyoti Public School | Mushkan Residential",
+  title: "Mushkan Residential Gyan Jyoti Public School",
   description:
-    "Mushkan Residential Gyan Jyoti Public School, Baheliya Bigha, Tekari, Gaya, Bihar. Nursery to 8th, English & Hindi medium. Admission is going on.",
+    "Mushkan Residential Gyan Jyoti Public School, Baheliya Bigha, Tekari, Gaya, Bihar. Nursery to 8th, English & Hindi medium, with separate hostels for boys and girls. Admission is going on.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
