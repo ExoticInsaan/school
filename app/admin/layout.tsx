@@ -8,6 +8,7 @@ const links = [
   { href: "/admin/fees", label: "Fees" },
   { href: "/admin/attendance", label: "Attendance" },
   { href: "/admin/accounts", label: "Teachers & Logins" },
+  { href: "/admin/export", label: "Export" },
 ];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

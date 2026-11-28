@@ -27,4 +27,7 @@ npm run dev
 ```
 Open http://localhost:3000
 
+## Export
+Admin → Export downloads students, fees, payments, attendance and enquiries as Excel files (filtered by date or class), plus a one-file backup.
+
 _Scope for now: school pages only (hostel skipped)._
