@@ -33,16 +33,11 @@ export default function Page() {
 <section id="features" className="bg-white">
   <div className="reveal mx-auto max-w-6xl px-4 py-16">
     <h2 className="text-center text-3xl font-bold text-indigo-900">Our Features <span className="text-xl text-slate-500">(हमारी विशेषताएँ)</span></h2>
-    <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">👩‍🏫</p><h3 className="mt-2 font-semibold text-indigo-900">Experienced Teachers</h3><p className="text-sm text-slate-600">All subjects taught by experienced teachers.</p></div>
+    <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">📝</p><h3 className="mt-2 font-semibold text-indigo-900">Weekly Test</h3><p className="text-sm text-slate-600">साप्ताहिक जाँच परीक्षा to track progress.</p></div>
       <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">🤝</p><h3 className="mt-2 font-semibold text-indigo-900">Special Care</h3><p className="text-sm text-slate-600">Extra attention for weaker students.</p></div>
-      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">💻</p><h3 className="mt-2 font-semibold text-indigo-900">Computer Classes</h3><p className="text-sm text-slate-600">Hands-on computer education.</p></div>
-      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">📹</p><h3 className="mt-2 font-semibold text-indigo-900">CCTV Cameras</h3><p className="text-sm text-slate-600">Campus under camera watch for safety.</p></div>
       <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">🕐</p><h3 className="mt-2 font-semibold text-indigo-900">24-Hour Tutor</h3><p className="text-sm text-slate-600">Tutor help available round the clock.</p></div>
       <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">📊</p><h3 className="mt-2 font-semibold text-indigo-900">Weekly Progress Report</h3><p className="text-sm text-slate-600">हर हफ्ते प्रगति रिपोर्ट for parents.</p></div>
-      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">⚽</p><h3 className="mt-2 font-semibold text-indigo-900">Play Ground</h3><p className="text-sm text-slate-600">Proper space to play and exercise.</p></div>
-      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">🚌</p><h3 className="mt-2 font-semibold text-indigo-900">Transport Facility</h3><p className="text-sm text-slate-600">School bus (वाहन सुविधा) available.</p></div>
     </div>
   </div>
 </section>

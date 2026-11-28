@@ -24,20 +24,38 @@ export default function Page() {
 <section id="features" className="bg-indigo-50">
   <div className="reveal mx-auto max-w-6xl px-4 py-16">
     <h2 className="text-center text-3xl font-bold text-indigo-900">Our Features <span className="text-xl text-slate-500">(हमारी विशेषताएँ)</span></h2>
-    <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm"><p className="text-3xl">👩‍🏫</p><h3 className="mt-2 font-semibold text-indigo-900">Experienced Teachers</h3><p className="text-sm text-slate-600">All subjects taught by experienced teachers.</p></div>
+    <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       <div className="card-lift rounded-2xl bg-white p-5 shadow-sm"><p className="text-3xl">📝</p><h3 className="mt-2 font-semibold text-indigo-900">Weekly Test</h3><p className="text-sm text-slate-600">साप्ताहिक जाँच परीक्षा to track progress.</p></div>
       <div className="card-lift rounded-2xl bg-white p-5 shadow-sm"><p className="text-3xl">🤝</p><h3 className="mt-2 font-semibold text-indigo-900">Special Care</h3><p className="text-sm text-slate-600">Extra attention for weaker students.</p></div>
-      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm"><p className="text-3xl">💻</p><h3 className="mt-2 font-semibold text-indigo-900">Computer Classes</h3><p className="text-sm text-slate-600">Hands-on computer education.</p></div>
-      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm"><p className="text-3xl">📹</p><h3 className="mt-2 font-semibold text-indigo-900">CCTV Cameras</h3><p className="text-sm text-slate-600">Campus under camera watch for safety.</p></div>
       <div className="card-lift rounded-2xl bg-white p-5 shadow-sm"><p className="text-3xl">🕐</p><h3 className="mt-2 font-semibold text-indigo-900">24-Hour Tutor</h3><p className="text-sm text-slate-600">Tutor help available round the clock.</p></div>
       <div className="card-lift rounded-2xl bg-white p-5 shadow-sm"><p className="text-3xl">📊</p><h3 className="mt-2 font-semibold text-indigo-900">Weekly Progress Report</h3><p className="text-sm text-slate-600">हर हफ्ते प्रगति रिपोर्ट for parents.</p></div>
-      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm"><p className="text-3xl">⚽</p><h3 className="mt-2 font-semibold text-indigo-900">Play Ground</h3><p className="text-sm text-slate-600">Proper space to play and exercise.</p></div>
-      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm"><p className="text-3xl">🚌</p><h3 className="mt-2 font-semibold text-indigo-900">Transport Facility</h3><p className="text-sm text-slate-600">School bus (वाहन सुविधा) available.</p></div>
     </div>
   </div>
 </section>
-<section id="classes" className="bg-white">
+<section id="facilities" className="bg-white">
+  <div className="reveal mx-auto max-w-6xl px-4 py-16">
+    <h2 className="text-center text-3xl font-bold text-indigo-900">Our School Facilities</h2>
+    <p className="mx-auto mt-3 max-w-2xl text-center text-slate-600">Providing the best environment for learning, growth &amp; success. We provide a supportive, safe and student-friendly environment where children can learn, grow, develop confidence and build a bright future.</p>
+    <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">🏫</p><h3 className="mt-2 font-semibold text-indigo-900">Smart &amp; Spacious Classrooms</h3><p className="text-sm text-slate-600">Well-organized, spacious and comfortable classrooms that create a positive environment for learning.</p></div>
+      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">🔬</p><h3 className="mt-2 font-semibold text-indigo-900">Science Laboratory</h3><p className="text-sm text-slate-600">Practical learning facilities that help students explore scientific concepts through experiments and activities.</p></div>
+      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">💻</p><h3 className="mt-2 font-semibold text-indigo-900">Computer Lab</h3><p className="text-sm text-slate-600">Computer education and digital learning facilities to develop students&apos; technological knowledge and skills.</p></div>
+      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">📚</p><h3 className="mt-2 font-semibold text-indigo-900">Library</h3><p className="text-sm text-slate-600">A collection of educational books, reference materials and reading resources to encourage knowledge and reading habits.</p></div>
+      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">🏠</p><h3 className="mt-2 font-semibold text-indigo-900">Boys&apos; Hostel</h3><p className="text-sm text-slate-600">A comfortable residential facility with a disciplined routine, proper supervision and a student-friendly environment.</p></div>
+      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">🏡</p><h3 className="mt-2 font-semibold text-indigo-900">Girls&apos; Hostel</h3><p className="text-sm text-slate-600">A separate residential facility for girls with privacy, security, care and proper supervision.</p></div>
+      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">👩‍🏫</p><h3 className="mt-2 font-semibold text-indigo-900">Experienced &amp; Dedicated Teachers</h3><p className="text-sm text-slate-600">Qualified and dedicated teachers who guide students in their academic journey and personal development.</p></div>
+      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">⚽</p><h3 className="mt-2 font-semibold text-indigo-900">Sports &amp; Playground</h3><p className="text-sm text-slate-600">Outdoor games, physical activities and sports opportunities to promote teamwork, fitness and discipline.</p></div>
+      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">📹</p><h3 className="mt-2 font-semibold text-indigo-900">CCTV Security</h3><p className="text-sm text-slate-600">Security monitoring in designated areas of the campus to support a safe school environment.</p></div>
+      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">💧</p><h3 className="mt-2 font-semibold text-indigo-900">Clean Drinking Water</h3><p className="text-sm text-slate-600">Access to clean drinking water for students and staff throughout the school day.</p></div>
+      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">🍽️</p><h3 className="mt-2 font-semibold text-indigo-900">Hygienic Dining Facility</h3><p className="text-sm text-slate-600">A clean dining environment with proper arrangements for students residing in the hostel.</p></div>
+      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">🩺</p><h3 className="mt-2 font-semibold text-indigo-900">Medical &amp; First Aid</h3><p className="text-sm text-slate-600">Basic first-aid support and appropriate assistance when students need medical attention.</p></div>
+      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">🚌</p><h3 className="mt-2 font-semibold text-indigo-900">Transportation Facility</h3><p className="text-sm text-slate-600">Convenient transportation arrangements for students travelling to and from school, wherever available.</p></div>
+      <div className="card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-indigo-100"><p className="text-3xl">🎭</p><h3 className="mt-2 font-semibold text-indigo-900">Cultural &amp; Activity Programs</h3><p className="text-sm text-slate-600">Opportunities to participate in cultural events, celebrations, competitions and creative activities.</p></div>
+    </div>
+    <div className="mx-auto mt-12 max-w-3xl rounded-2xl bg-indigo-50 p-6 text-center"><h3 className="font-serif text-2xl font-bold text-indigo-900">Our Commitment</h3><p className="mt-3 text-slate-600">We believe that every child deserves quality education, proper guidance, a safe environment and the opportunity to discover their full potential. Our facilities are designed to support academic excellence, discipline, confidence and all-round development.</p></div>
+  </div>
+</section>
+<section id="classes" className="bg-indigo-50">
   <div className="reveal mx-auto max-w-4xl px-4 py-16 text-center">
     <h2 className="text-3xl font-bold text-indigo-900">Classes Offered</h2>
     <p className="mt-2 text-slate-600">Nursery to 8th · English &amp; Hindi medium</p>
