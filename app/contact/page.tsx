@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Contact | Gyan Jyoti Public School" };
+export const metadata: Metadata = { title: "Contact | Mushkan Residential Gyan Jyoti Public School" };
 
 export default function Page() {
   return (
@@ -10,10 +10,12 @@ export default function Page() {
   <div className="reveal mx-auto max-w-4xl px-4 py-16">
     <h2 className="text-center text-3xl font-bold text-indigo-900">Contact Us</h2>
     <div className="mt-8 grid gap-5 md:grid-cols-2">
-      <div className="rounded-2xl bg-indigo-50 p-6"><p className="font-semibold text-indigo-900">Gyan Jyoti Public School</p><p className="mt-1 text-sm text-slate-600">Mushkan Residential</p><p className="mt-3 text-sm text-slate-600">📍 Baheliya Bigha, Tekari, Gaya, Bihar</p><p className="text-sm text-slate-600">📞 Phone: add phone number here</p></div>
+      <div className="rounded-2xl bg-indigo-50 p-6"><p className="font-semibold text-indigo-900">Mushkan Residential Gyan Jyoti Public School</p><p className="mt-3 text-sm text-slate-600">📍 Baheliya Bigha, Tekari, Gaya, Bihar</p><p className="text-sm text-slate-600">📞 <a href="tel:+919939728547" className="font-medium text-indigo-800 hover:text-amber-600">9939728547</a>, <a href="tel:+916205830359" className="font-medium text-indigo-800 hover:text-amber-600">6205830359</a></p></div>
       <div className="flex flex-col justify-center gap-3 rounded-2xl bg-indigo-50 p-6">
-        <a href="https://wa.me/910000000000?text=Hello%2C%20I%20want%20to%20know%20about%20admission" className="rounded-full bg-green-600 px-5 py-3 text-center font-semibold text-white hover:bg-green-700">💬 Chat on WhatsApp</a>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Gyan+Jyoti+Public+School+Baheliya+Bigha+Tekari+Gaya+Bihar" className="rounded-full border border-indigo-700 px-5 py-3 text-center font-semibold text-indigo-800 hover:bg-indigo-100">🗺️ Open in Google Maps</a>
+        <a href="tel:+919939728547" className="rounded-full bg-indigo-900 px-5 py-3 text-center font-semibold text-white hover:bg-indigo-800">📞 Call 9939728547</a>
+        <a href="tel:+916205830359" className="rounded-full bg-indigo-900 px-5 py-3 text-center font-semibold text-white hover:bg-indigo-800">📞 Call 6205830359</a>
+        <a href="https://wa.me/919939728547?text=Hello%2C%20I%20want%20to%20know%20about%20admission" className="rounded-full bg-green-600 px-5 py-3 text-center font-semibold text-white hover:bg-green-700">💬 Chat on WhatsApp</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Mushkan+Residential+Gyan+Jyoti+Public+School+Baheliya+Bigha+Tekari+Gaya+Bihar" className="rounded-full border border-indigo-700 px-5 py-3 text-center font-semibold text-indigo-800 hover:bg-indigo-100">🗺️ Open in Google Maps</a>
       </div>
     </div>
   </div>

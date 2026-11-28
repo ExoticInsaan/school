@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Gallery | Gyan Jyoti Public School" };
+export const metadata: Metadata = { title: "Gallery | Mushkan Residential Gyan Jyoti Public School" };
 
 export default function Page() {
   return (
