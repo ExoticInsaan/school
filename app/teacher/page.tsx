@@ -38,7 +38,18 @@ export default async function Page() {
           <h2 className="font-semibold text-indigo-900">My attendance this month</h2>
           <p className="mt-2">Present {tally("present")} · Absent {tally("absent")} · Late {tally("late")} · Leave {tally("leave")}</p>
         </div>
-        <p className="text-sm text-slate-500">Fee status of your class will appear here in the next step.</p>
+        <div className="rounded-2xl bg-white p-6 shadow ring-1 ring-indigo-100">
+          <h2 className="font-semibold text-indigo-900">Fee status of my class</h2>
+          <p className="mt-1 text-sm text-slate-600">See who has paid, to remind parents. View only.</p>
+          <div className="mt-3 flex flex-wrap gap-3">
+            {classes.map((c) => (
+              <Link key={c.id} href={`/teacher/fees?class=${c.id}`}
+                className="rounded-xl border border-indigo-300 px-5 py-3 text-sm font-semibold text-indigo-900 hover:bg-indigo-900 hover:text-white">
+                Class {c.class_name}-{c.section}
+              </Link>
+            ))}
+          </div>
+        </div>
       </div>
     </DashboardShell>
   );
