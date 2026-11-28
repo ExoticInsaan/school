@@ -1,0 +1,22 @@
+name: Keep Supabase awake
+
+# Supabase's free plan pauses a project after about 7 days without activity.
+# This pings the database every 2 days so it never pauses.
+# The URL and publishable key below are public (they already ship in the website).
+
+on:
+  schedule:
+    - cron: "0 6 */2 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query the database
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" \
+            "https://fuftkehbnifernajfuvy.supabase.co/rest/v1/profiles?select=id&limit=1" \
+            -H "apikey: sb_publishable_2qCzWIOmwQOlAwqlopE3sg_1Pb1jJ1j")
+          echo "Supabase responded with HTTP $code"
+          test "$code" -eq 200
