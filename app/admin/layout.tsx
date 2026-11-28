@@ -5,6 +5,7 @@ const links = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/students", label: "Students" },
   { href: "/admin/fees", label: "Fees" },
+  { href: "/admin/attendance", label: "Attendance" },
   { href: "/admin/accounts", label: "Teachers & Logins" },
 ];
 
@@ -19,7 +20,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               {l.label}
             </Link>
           ))}
-          <span className="px-4 py-2 text-slate-400">Attendance (coming next)</span>
           <form action="/auth/signout" method="post" className="ml-auto">
             <button className="rounded-full border border-indigo-300 px-4 py-2 text-indigo-900 hover:bg-indigo-900 hover:text-white">
               Sign out
