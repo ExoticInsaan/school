@@ -2,7 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+import { authAdmin } from "@/lib/authAdmin";
 import { admissionToEmail } from "@/lib/loginId";
 import { parseClass } from "@/lib/classes";
 
@@ -34,7 +35,7 @@ function randomPassword(len = 8) {
 }
 
 async function importOne(
-  db: ReturnType<typeof createAdminClient>,
+  db: Awaited<ReturnType<typeof createClient>>,
   row: StudentRow,
   classCache: Map<string, number>
 ): Promise<ImportResult> {
@@ -95,18 +96,18 @@ async function importOne(
   } else {
     const email = admissionToEmail(admission_no);
     const password = String(row.password ?? "").trim() || randomPassword();
-    const { data: u, error } = await db.auth.admin.createUser({ email, password, email_confirm: true });
-    if (error || !u.user)
-      return { ...base, status: "error", message: error?.message ?? "Could not create parent login" };
-    createdUserId = u.user.id;
+    const created = await authAdmin.createUser(email, password);
+    if (!created.id)
+      return { ...base, status: "error", message: created.error ?? "Could not create parent login" };
+    createdUserId = created.id;
     const { error: pErr } = await db.from("profiles").insert({
-      id: u.user.id, role: "parent", full_name: parent_name, phone: parent_phone, login_email: email,
+      id: created.id, role: "parent", full_name: parent_name, phone: parent_phone, login_email: email,
     });
     if (pErr) {
-      await db.auth.admin.deleteUser(u.user.id);
+      await authAdmin.deleteUser(created.id);
       return { ...base, status: "error", message: "Could not save parent profile" };
     }
-    parentId = u.user.id;
+    parentId = created.id;
     newPassword = password;
   }
 
@@ -114,7 +115,7 @@ async function importOne(
     admission_no, full_name: student_name, roll_no: String(row.roll_no ?? "").trim() || null, class_id: classId, student_type: type, parent_id: parentId,
   });
   if (sErr) {
-    if (createdUserId) await db.auth.admin.deleteUser(createdUserId);
+    if (createdUserId) await authAdmin.deleteUser(createdUserId);
     return { ...base, status: "error", message: "Could not save student" };
   }
   return {
@@ -126,7 +127,7 @@ async function importOne(
 /** Imports up to ~25 rows per call; the upload page sends batches. */
 export async function importStudents(rows: StudentRow[]): Promise<ImportResult[]> {
   await requireRole("admin");
-  const db = createAdminClient();
+  const db = await createClient();
   const cache = new Map<string, number>();
   const results: ImportResult[] = [];
   for (const row of rows.slice(0, 50)) {
@@ -148,7 +149,7 @@ export async function importStudents(rows: StudentRow[]): Promise<ImportResult[]
 /** Called once after a spreadsheet import so new students get their fees. */
 export async function applyFeesAfterImport() {
   await requireRole("admin");
-  await createAdminClient().rpc("apply_fee_structure", {});
+  await (await createClient()).rpc("apply_fee_structure", {});
   revalidatePath("/admin/fees");
 }
 
@@ -156,7 +157,7 @@ export type FormState = { ok?: boolean; message?: string; password?: string } | 
 
 export async function addStudent(_prev: FormState, fd: FormData): Promise<FormState> {
   await requireRole("admin");
-  const db = createAdminClient();
+  const db = await createClient();
   const [r] = await (async () => {
     const row: StudentRow = {
       admission_no: String(fd.get("admission_no") ?? ""),
@@ -187,7 +188,7 @@ export async function addStudent(_prev: FormState, fd: FormData): Promise<FormSt
 
 export async function createTeacher(_prev: FormState, fd: FormData): Promise<FormState> {
   await requireRole("admin");
-  const db = createAdminClient();
+  const db = await createClient();
   const full_name = String(fd.get("full_name") ?? "").trim();
   const email = String(fd.get("email") ?? "").trim().toLowerCase();
   const phone = String(fd.get("phone") ?? "").trim() || null;
@@ -195,28 +196,28 @@ export async function createTeacher(_prev: FormState, fd: FormData): Promise<For
   const classIds = fd.getAll("class_ids").map((v) => Number(v)).filter(Boolean);
   if (!full_name || !email) return { ok: false, message: "Name and email are required" };
 
-  const { data: u, error } = await db.auth.admin.createUser({ email, password, email_confirm: true });
-  if (error || !u.user) return { ok: false, message: error?.message ?? "Could not create login" };
+  const created = await authAdmin.createUser(email, password);
+  if (!created.id) return { ok: false, message: created.error ?? "Could not create login" };
   const { error: pErr } = await db.from("profiles").insert({
-    id: u.user.id, role: "teacher", full_name, phone, login_email: email,
+    id: created.id, role: "teacher", full_name, phone, login_email: email,
   });
   if (pErr) {
-    await db.auth.admin.deleteUser(u.user.id);
+    await authAdmin.deleteUser(created.id);
     return { ok: false, message: "Could not save teacher profile" };
   }
   if (classIds.length)
-    await db.from("teacher_classes").insert(classIds.map((class_id) => ({ teacher_id: u.user!.id, class_id })));
+    await db.from("teacher_classes").insert(classIds.map((class_id) => ({ teacher_id: created.id!, class_id })));
   revalidatePath("/admin/accounts");
   return { ok: true, password, message: `Teacher created. Login email: ${email}. Password below.` };
 }
 
 export async function resetPassword(_prev: FormState, fd: FormData): Promise<FormState> {
   await requireRole("admin");
-  const db = createAdminClient();
+  const db = await createClient();
   const userId = String(fd.get("user_id") ?? "");
   const password = String(fd.get("password") ?? "").trim() || randomPassword();
   if (password.length < 6) return { ok: false, message: "Password must be at least 6 characters" };
-  const { error } = await db.auth.admin.updateUserById(userId, { password });
-  if (error) return { ok: false, message: error.message };
+  const r = await authAdmin.setPassword(userId, password);
+  if (r.error) return { ok: false, message: r.error };
   return { ok: true, password, message: "New password:" };
 }
