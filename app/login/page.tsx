@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LoginForm from "@/components/LoginForm";
 import { FEATURES } from "@/lib/features";
 
-export const metadata: Metadata = { title: "Login | Mushkan Residential Gyan Jyoti Public School" };
+export const metadata: Metadata = { title: "Login | Mushkan Residential Gyan Jyoti Public School", robots: { index: false, follow: false } };
 
 export default function Page() {
   return (

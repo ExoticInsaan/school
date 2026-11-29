@@ -11,7 +11,7 @@ type Student = {
 
 export function EditStudentForm({ s }: { s: Student }) {
   return (
-    <ActionForm action={updateStudent} submitLabel="Save changes" className="space-y-4">
+    <ActionForm action={updateStudent} submitLabel="Save changes" className="space-y-4" resetOnSuccess={false}>
       <input type="hidden" name="id" value={s.id} />
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="text-xs font-medium text-slate-500">Student name *

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { startTransition, useActionState } from "react";
 import { submitEnquiry, type EnquiryState } from "@/app/school/admission/actions";
 
 const field = "w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900";
@@ -53,7 +53,15 @@ export default function EnquiryForm() {
   }
 
   return (
-    <form action={action} className="space-y-4">
+    <form
+      onSubmit={(e) => {
+        // Submit without letting React clear the form, so a typo never costs the parent everything they typed.
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        startTransition(() => action(fd));
+      }}
+      className="space-y-4"
+    >
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>

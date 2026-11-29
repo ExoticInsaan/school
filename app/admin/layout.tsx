@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import AdminNav from "@/components/AdminNav";
 import { requireRole } from "@/lib/auth";
 import { FEATURES } from "@/lib/features";
@@ -12,6 +13,8 @@ const links = [
   { href: "/admin/export", label: "Export", on: true },
   { href: "/admin/admins", label: "Admins", on: true },
 ].filter((l) => l.on);
+
+export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   await requireRole("admin");
